@@ -21,6 +21,8 @@ review rubric, and tested checker scripts.
 | `references/hour4-authoritative-*.md`, `hour5-authoritative-*.md` | Official-source verification (Baymard, HIG, Material, WCAG) | Quoting official numbers |
 | `screenshots/` | Reference frames cited by filename as proof | Visual evidence |
 | `scripts/contrast.py` | WCAG contrast checker (`--pairs` audits the palette) | Any color/token change |
+| `references/jetpack-compose-flutter-pro.md` | Compose+Flutter pro implementation: tokens, modifiers, M3 components, animation/settling, semantics | Android/Flutter code work |
+| `scripts/build_package.py` | Rebuilds single-file + zip in goal files/ deterministically | After any skill edit |
 | `scripts/token_lint.py` | Lints CSS/TSX/JSX: 8pt spacing, radius set, duration set, linear easing, sub-44px interactive heights | Before shipping UI code |
 | `evals/` | Output-quality evals + trigger evals, protocol in `evals/README.md` | Measuring skill impact |
 | `PROGRESS.md` | 5-hour polish log (2026-12-21), gaps and honesty notes | Audit trail |
