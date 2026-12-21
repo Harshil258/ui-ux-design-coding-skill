@@ -1,0 +1,183 @@
+{
+  "evals": [
+    {
+      "assertions": [
+        "Exactly one filled/accent primary button; Forgot password and Sign up are text/ghost (not filled, not outline-equal-weight) with >=44dp hit targets",
+        "Primary button height >=48dp, radius 12-16dp, label is a verb phrase (e.g. 'Log in'), not 'Submit'/'OK'/'Continue'",
+        "Email/password fields >=48dp tall, 13px visible label above each field, 8dp label-to-field gap and 16dp between fields (not placeholder-only labels)",
+        "All padding/margin/gap values on the 8pt scale (8/16/24/32/40/48), one 16dp screen margin, 8dp in-group vs 24dp between-group gaps",
+        "Loading state is a spinner inside the CTA with label change (e.g. 'Logging in...') and unchanged button width; disabled state is muted but readable with the reason stated nearby",
+        "Inline error is icon + 13px text under the specific field, shown on blur/submit; a pristine field never errors while typing and re-validation on type starts only after the first error",
+        "Press feedback is scale 0.96, 120ms ease-out; reduced-motion fallback is opacity 0.8 instead of scale",
+        "Stated contrast ratios: ink and muted text each >=4.5:1 on their actual background (a ratio number per pair, not just 'AA compliant')"
+      ],
+      "expected_output": "RN login screen code: 16dp screen margin, labeled fields >=48dp tall, exactly one filled primary CTA (48dp, verb label), quiet secondary links, inline error + loading + disabled states, keyboard-safe layout, press feedback 120ms scale .96, text contrast >=4.5:1.",
+      "files": [],
+      "id": 1,
+      "prompt": "Build a React Native login screen for my fitness app. Email + password, a Log in button, Forgot password link, and Sign up link at the bottom. Our brand color is #2563EB. It should feel premium, not like a default template."
+    },
+    {
+      "assertions": [
+        "Fixes name exact replacement values (card padding 24px equal all sides, gaps 8px in-group / 24px between groups, one 16px margin), not just 'add more whitespace'",
+        "Identifies the three equal blue buttons as a hierarchy failure and demotes two to outline/ghost, leaving exactly one filled primary >=48px tall",
+        "Table header fix specifies muted color, ~13px, not bold black, with >=4.5:1 contrast stated or token named",
+        "Numbers are right-aligned with tabular figures; row padding 16px and no vertical gridlines",
+        "Chart fix: one accent series (accent <=10% of view), remaining series grey, direct labels instead of a legend, gridlines ~7% ink/white",
+        "Issues are ordered by impact with a severity or before-score per issue (spacing/hierarchy before color polish), not an unordered list",
+        "Verification step: re-render/screenshot at a stated size and re-score the 10-point rubric (scale, grouping, margin, padding, one primary, targets, contrast, motion, states, dark), shipping only at >=9/10"
+      ],
+      "expected_output": "Prioritized review: spacing snapped to 8pt with equal 24px card padding, one primary action demoted others to outline/ghost, quiet muted 13px table headers, right-aligned tabular numbers, one accent chart series + greys with direct labels, 16px single margin. Scored rubric or severity per issue.",
+      "files": [],
+      "id": 2,
+      "prompt": "My analytics dashboard looks messy and amateur. Screenshot description: KPI cards have random padding (10px, 18px), three blue buttons of equal weight in the header, table headers are bold black, numbers left-aligned, chart has 6 saturated colors with a legend below. Review it and give me concrete fixes with exact values, in priority order."
+    },
+    {
+      "assertions": [
+        "Background is near-black with a specific hex (e.g. #0E1116), explicitly not pure #000000",
+        "Card/surface hex is lighter than the background hex (elevation by lightness, not by bigger shadow); both hexes given",
+        "Muted text hex is lightened for dark mode (not light-mode #6B7280 reused, e.g. #A0A6AE) with its ratio on the dark bg stated >=4.5:1",
+        "Shadow is removed/replaced with a 1px border at ~8% white (rgba(255,255,255,.08)) or glow in dark mode",
+        "Accent hex is lightened/desaturated from #2563EB (new hex given, not copied unchanged) AND its contrast on the dark bg is stated (>=3:1 UI, >=4.5:1 if used as text)",
+        "Names at least two concrete non-inversion rules with values (e.g. muted lightened, shadow->8% border, saturated chart colors softened, gridlines ~7% white), not just 'do not invert'"
+      ],
+      "expected_output": "Dark tokens: near-black bg (not #000, e.g. #0E1116), surface lighter than bg (#171C24), ink #F2F4F7, muted #A0A6AE, accent lightened/desaturated, shadow replaced by 1px border at ~8% white; elevation = lighter surface. Contrast ratios stated >=4.5:1 for text pairs.",
+      "files": [],
+      "id": 3,
+      "prompt": "Convert this light-mode card UI to dark mode: bg #FFFFFF, card #F7F8FA, text #14181F, muted #6B7280, accent #2563EB, shadow 0 8px 24px rgba(0,0,0,.12). Give me the dark token set and explain what not to do."
+    },
+    {
+      "assertions": [
+        "Exactly one primary CTA 52-56dp tall (sanctioned paywall exception to h48) with price/trial outcome in the label (e.g. 'Start free trial - then $39.99/yr')",
+        "Yearly plan highlighted with arithmetic-true saving: per-month equivalent ($3.33/mo) AND billed total ($39.99/year) AND saving vs 12x$6.99=$83.88 (~52%) all shown",
+        "Trial timeline with 3 nodes (Today $0 full access -> Day 5 reminder -> Day 7 charged $39.99) plus plain terms directly above the CTA, not fine print only",
+        "Close (X) has a >=44dp (preferably 48dp) hit area visible without scrolling/delay; restore purchases / terms / privacy line is >=13px",
+        "Selected plan state is 2px accent border + filled radio/check indicator (+ badge), not color alone",
+        "No dark patterns, falsifiably: no pre-checked add-ons, no fake countdown/scarcity, no confirm-shaming decline copy, close not delayed or hidden",
+        "Spacing on 8pt scale with 16dp margin; benefits are <=4 rows of 24dp icon + <=6 words each"
+      ],
+      "expected_output": "Paywall: yearly card highlighted with $3.33/mo equivalent, $39.99/yr billed total and ~52% saving shown, 3-node trial timeline (Today $0, Day 5 reminder, Day 7 charged), one primary CTA 52-56dp with price in label, close hit area >=44dp, restore/terms line >=13px, selected = 2px border + filled radio, no pre-checked add-ons, countdowns or confirm-shaming.",
+      "files": [],
+      "id": 4,
+      "prompt": "Design a mobile paywall for a meditation app: monthly $6.99 and yearly $39.99 (highlight yearly), 7-day free trial, list of premium features, Continue button, and a close X. I want maximum conversion but it must not feel like a dark pattern."
+    },
+    {
+      "assertions": [
+        "Empty state: icon/illustration <=120dp, 18px headline, exactly one muted supporting sentence, exactly one primary CTA with a verb label (not 'No data yet')",
+        "Loading is skeleton cards matching the final list layout (same card size/radius), shown after ~300ms, not a centered spinner blocking the screen",
+        "Error state is designed separately from empty (different headline) with an in-place retry action; app chrome/navigation stays visible in all three states",
+        "Content has >=24px whitespace around it, 16dp screen margin, gaps 8dp in-group / 24dp between groups on the 8pt scale",
+        "CTA height >=48dp radius 12-16dp; any secondary action is ghost/text, not a second filled button",
+        "Skeleton shimmer is specified as a 1200ms loop (the only linear motion allowed) crossfading to content in 200ms, with a static-skeleton reduced-motion fallback"
+      ],
+      "expected_output": "Empty state: centered illustration/icon, one-line headline, one supporting sentence, exactly one primary CTA (e.g. 'Browse restaurants'), secondary action at most text link; loading uses skeleton cards matching final layout, not a full-screen spinner; error state with retry distinguished from empty.",
+      "files": [],
+      "id": 5,
+      "prompt": "Our orders screen when there are no orders is just blank white. Design the empty state for a food-delivery app (mobile). Include what happens while orders are loading too."
+    },
+    {
+      "assertions": [
+        "Every field has a 13px visible label above it, height >=48px, 8px label gap, 16px field gaps (8pt scale)",
+        "Inline icon+text errors under the specific field on blur/submit; pristine fields never error while typing, re-validate on type only after first error, entered input is never cleared",
+        "On failed submit focus moves to the first invalid field (or an error summary with anchor links to each field) and aria-invalid + aria-describedby are wired per field",
+        "Exact autocomplete/inputmode values: name, email+inputmode=email, cc-number+inputmode=numeric formatted 4-4-4-4, cc-exp MM/YY auto-slash, cc-csc numeric, postal-code; spaces/dashes in card input are forgiven",
+        "Exactly one primary CTA labeled with amount ('Pay $42.00'), 48-56px tall; loading is spinner inside CTA with unchanged width, disabled is readable with reason nearby",
+        "Error text contrast ratio is stated >=4.5:1 and error is icon + text, not red border/color alone",
+        "Focus state is a 2px accent ring + 4px halo with >=3:1 focus-indicator contrast against adjacent colors"
+      ],
+      "expected_output": "Form: 13px labels above >=48px fields, 16px gaps, exact autocomplete/inputmode values (cc-number numeric 4-4-4-4, cc-exp, cc-csc, postal-code), inline icon+text errors on blur with re-validate-on-type only after first error, focus moved to first error + aria-invalid/aria-describedby, input never cleared, one primary 'Pay $X' CTA with in-button loading, 2px ring + 4px halo focus.",
+      "files": [],
+      "id": 6,
+      "prompt": "Build a checkout form (name, email, card number, expiry, CVC, ZIP) in HTML/CSS. Users keep failing payment and abandoning. Make error handling excellent."
+    },
+    {
+      "assertions": [
+        "Motion spec complete: trigger, from->to (y +100% -> 0, scrim 0->40%), 300ms ease-out cubic-bezier(.22,1,.36,1) in, 200ms slide-down exit, reduced-motion fade",
+        "Dismissal is interruptible mid-animation with drag-down (snap-back threshold stated, e.g. release before ~30% dragged returns), tap-scrim, and a close/Clear affordance - at least drag + scrim",
+        "Chips are 44-48dp tall with 8dp gaps; slider thumb target >=44dp with a visible current-value label in tabular figures",
+        "Exactly one primary button >=48dp showing result count (e.g. 'Show 128 items', count updates live); Clear is ghost/text",
+        "Selected chip/sort state is filled + check icon + semibold label (or radio indicator), not color alone",
+        "Reduced-motion fallback specified (fade/crossfade instead of slide, no drag physics required; dragging has a non-drag alternative)",
+        "Sheet top radius 20dp, padding 24dp, grab handle ~40x4dp 8dp from top, sticky footer respects safe-area + 16dp"
+      ],
+      "expected_output": "Bottom sheet: slides up 300ms ease-out cubic-bezier(.22,1,.36,1) with scrim 0->40%, drag-to-dismiss + tap-scrim dismiss, grab handle, chips >=44dp with selected state not color-only, slider thumb >=44dp with value label, sticky footer with one primary Apply (count shown) + ghost Clear, focus/accessibility labels, reduced-motion fade fallback.",
+      "files": [],
+      "id": 7,
+      "prompt": "Add a filter bottom sheet to our shopping app (React Native): category chips, price range slider, sort options, Apply and Clear buttons. Spec the interaction and motion precisely, then code it."
+    },
+    {
+      "assertions": [
+        "Progress is visible on every screen (dots/bar plus step position) and a back affordance is present on screens 2-3",
+        "Exactly one primary CTA per screen >=48dp; Skip is quiet text/ghost with >=44dp target and no forced account creation before value (guest path or signup after value)",
+        "Habit options are tappable cards/chips >=44dp tall; selected state is 2px border + check indicator, not color alone",
+        "Notification priming: in-app pre-prompt after a value moment with benefit headline <=6 words, Turn on / Not now choices, and the OS permission prompt fires only after 'Turn on'; 'Not now' still completes onboarding",
+        "Transitions specified: 200-300ms ease-out slide/fade, stagger <=40ms capped, reduced-motion crossfade fallback",
+        "One message per screen: headline 24-28px, body <=2 lines / <=90 chars, no paragraphs",
+        "Spacing on 8pt scale, 16dp margin, exactly one largest element per screen (title >=18px semibold, meta 12-13px muted)"
+      ],
+      "expected_output": "Onboarding: progress indicator (dots/bar), one primary CTA per screen >=48dp, Skip as quiet text button, habit choices as tappable cards/chips >=44dp with selected state, permission screen explains value before the system prompt with 'Not now' path, transitions slide/fade 200-300ms ease-out with stagger <=40ms, no forced account creation before value.",
+      "files": [],
+      "id": 8,
+      "prompt": "Design a 3-screen onboarding flow for a habit-tracker app (mobile). Screen goals: welcome/value prop, pick your first habit, notification permission. Keep it skippable and fast."
+    },
+    {
+      "assertions": [
+        "Row height raised to >=48dp, whole row (not just the switch) toggles, current value shown inline right-aligned in muted text where applicable",
+        "Toggle is M3-sized (track 52x32dp, handle 16dp unselected / 24dp selected, 48dp target), ~200ms ease-out thumb slide, ON state includes a check icon (not color alone)",
+        "Section headers become quiet: muted color, ~13px, not 16px bold black, contrast >=4.5:1",
+        "Delete account moved to the bottom, separated >=24dp from normal settings, destructive text/outline (not top primary), confirmation names the consequence with verb+object buttons (never Yes/No)",
+        "Grouping by distance: ~8px within a group, ~24px between groups, 16dp screen margin, card padding equal on all sides",
+        "Each toggle row announces name + on/off state to a screen reader, targets >=48dp, and layout survives 200% text scaling without clipping"
+      ],
+      "expected_output": "Corrected settings: rows >=48dp with whole row tappable, toggle ~200ms ease-out thumb slide with check icon in ON state, quiet muted 13px section headers, delete account demoted to bottom as red text/outline separated from normal settings with confirmation, grouping 8px in-group / 24px between groups.",
+      "files": [],
+      "id": 9,
+      "prompt": "Here's a settings screen spec someone handed me: toggles for notifications, dark mode, and location; rows are 36px tall; toggle is 36x20px; section headers are 16px bold black; 'Delete account' is a big red filled button at the top. Fix the design and code the corrected version in Flutter."
+    },
+    {
+      "assertions": [
+        "Exactly one filled primary CTA >=48px tall radius 12-16px with press scale 0.96/120ms; 'Learn more' is outline/ghost, not a second filled button",
+        "Type from a stated scale: display >=31px, body 16px, line-height 140-180%, measure <=70-80 chars/line, one largest element",
+        "Social proof is a rating WITH its count (or logos) placed adjacent to/above the CTA in the first viewport, not stars alone at the page bottom",
+        "Accent is <=10% of the view (60-30-10), reserved for the CTA and at most one key number",
+        "Entrance motion totals <1s: fade-up ~300ms ease-out cubic-bezier(.22,1,.36,1), stagger <=40ms, reduced-motion opacity-only fallback",
+        "All spacing on the 8pt scale (16px margin, 24px group gaps); no off-scale values in the CSS",
+        "Stated text contrast >=4.5:1 on the hero background; at 360px width layout stacks with full-width >=48px CTA and no horizontal scroll"
+      ],
+      "expected_output": "Hero: one message, one filled primary CTA + ghost secondary, headline display size from type scale, social proof moved near CTA, 60-30-10 color with accent only on CTA/key number, entrance animation <1s fade-up 300ms ease-out stagger 40ms, spacing 8pt, contrast AA, responsive behavior at mobile width.",
+      "files": [],
+      "id": 10,
+      "prompt": "Make our landing page hero convert better. Current: headline, paragraph, two equal buttons 'Get started' and 'Learn more' both filled blue, a stock photo, logos at the very bottom. Give me the redesigned hero spec with exact sizes/spacing and the CSS."
+    },
+    {
+      "id": 11,
+      "prompt": "Build an AI chat assistant screen in React Native for a study app: greeting, suggested modes (Explain, Quiz me, Summarize), recent chats, a message composer, and a streaming answer with sources. Users must be able to stop generation. Spec sizes, states and motion precisely.",
+      "expected_output": "AI chat: AI identity disclosed with a privacy line, greeting + <=3 mode cards + recents + sticky composer, streaming text with faded tail and specific status ('Reading your notes...'), stop button replaces send while generating, retry/edit/regenerate/revert controls, confirmation before irreversible actions, tappable source chips, composer/send targets >=48/44dp, 16dp margin, 8/24dp grouping.",
+      "files": [],
+      "assertions": [
+        "AI is disclosed as AI on the screen with a one-line privacy note (what is stored/shared); it never presents as a human",
+        "Home layout is greeting + <=3 mode cards + recent chats + sticky composer/Start pill; mode cards are >=48dp tall, 16dp margin, 8dp in-group / 24dp between-group gaps",
+        "Composer is >=48dp tall with send/stop target >=44dp; while generating, a Stop control replaces Send in the same position (not both, not a disabled send)",
+        "Streaming state shows specific latency status text (e.g. 'Reading your notes...') plus streaming text with a faded tail, not a spinner alone",
+        "User control is explicit: retry, edit/regenerate and revert/undo of the last exchange are reachable, and any irreversible action (delete chat, send externally) asks for confirmation naming the consequence",
+        "Citations render as tappable source chips with >=44dp targets when sources exist, and high-stakes answers carry a scope/uncertainty note instead of bare confident text",
+        "Exactly one filled primary action per state (Send or Stop), secondary actions ghost/icon, text contrast >=4.5:1 stated or token-named, reduced-motion removes streaming/entrance animation"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Design mobile fintech KYC onboarding in React Native: 5 steps, personal vs business account, name/DOB/address fields, ID document upload and selfie check, then a verification wait. It must feel trustworthy and not drop users at the document step. Include where biometric login is offered.",
+      "expected_output": "KYC: one branching personal/business question before fields, progress 'Step 2 of 5 - ~2 min left' with back, every field justified by a one-line why, >=48dp labeled fields with inline errors, document/selfie states with retry, verification wait-state contract (what/how long/next/notify-me), licence/regulatory block adjacent to CTA, biometric offered only after first successful password login with PIN fallback.",
+      "files": [],
+      "assertions": [
+        "First screen asks exactly one branching question (personal vs business) before any KYC fields; one decision per screen with progress + back visible throughout",
+        "Progress is stated as 'Step X of 5' with a time estimate (e.g. '~2 min left'), not dots alone",
+        "Every field has a 13px label above a >=48dp field plus a one-line why under it (e.g. 'Required by regulation to verify identity'); 16dp margin, 16dp field gaps",
+        "Errors are inline icon+text under the field, entered data/document uploads are never cleared on error, and already-known data is never re-asked (redundant-entry rule)",
+        "Document/selfie step has designed states: capture guidance, uploading progress, failure with specific reason + in-place retry, success check; no bare spinner",
+        "Verification wait state is a contract: what is happening, how long it takes, what happens next, and a notify-me option so the user can leave; regulatory/licence block sits adjacent to the CTA, not buried in a footer",
+        "Exactly one primary CTA >=48dp per step; biometric login is offered only after the first successful password login (not during signup/KYC) with a visible PIN fallback and a one-line 'stored on-device only' explanation"
+      ]
+    }
+  ],
+  "skill_name": "ui-ux-design-coding"
+}

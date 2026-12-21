@@ -1,0 +1,110 @@
+{
+  "eval_queries": [
+    {
+      "query": "Build a React Native login screen for my fitness app, brand color #2563EB, should feel premium",
+      "should_trigger": true
+    },
+    {
+      "query": "my dashboard looks messy and amateur, how do i fix the spacing and buttons?",
+      "should_trigger": true
+    },
+    {
+      "query": "Convert this light card UI to dark mode without it looking washed out",
+      "should_trigger": true
+    },
+    {
+      "query": "Design a paywall screen for a meditation app, yearly plan highlighted, 7 day trial",
+      "should_trigger": true
+    },
+    {
+      "query": "The orders screen is blank when there are no orders. What should the empty state look like?",
+      "should_trigger": true
+    },
+    {
+      "query": "Users keep failing checkout. Make the form error handling better, exact values please",
+      "should_trigger": true
+    },
+    {
+      "query": "Add a filter bottom sheet with chips and a price slider, spec the animation precisely",
+      "should_trigger": true
+    },
+    {
+      "query": "3-screen onboarding for a habit tracker, skippable, with notification permission",
+      "should_trigger": true
+    },
+    {
+      "query": "Review this settings screen screenshot and score it against a rubric",
+      "should_trigger": true
+    },
+    {
+      "query": "make this landing page hero convert better, two blue buttons right now",
+      "should_trigger": true
+    },
+    {
+      "query": "Design the database schema for user orders and payments",
+      "should_trigger": false
+    },
+    {
+      "query": "Write a REST API endpoint for login with JWT refresh tokens",
+      "should_trigger": false
+    },
+    {
+      "query": "Design a logo for my coffee shop, minimalist, earthy tones",
+      "should_trigger": false
+    },
+    {
+      "query": "Write marketing copy for our app's landing page headline",
+      "should_trigger": false
+    },
+    {
+      "query": "Why is my React Native app crashing on Android when I open the camera?",
+      "should_trigger": false
+    },
+    {
+      "query": "Set up CI/CD to deploy the mobile app to TestFlight",
+      "should_trigger": false
+    },
+    {
+      "query": "Analyze our funnel data and tell me where users drop off",
+      "should_trigger": false
+    },
+    {
+      "query": "Write the brand guidelines for our logo: clear-space, stationery and signage rules",
+      "should_trigger": false
+    },
+    {
+      "query": "Implement home-screen widget data refresh with background tasks and App Groups",
+      "should_trigger": false
+    },
+    {
+      "query": "Optimize this SQL query, the dashboard page loads slowly",
+      "should_trigger": false
+    },
+    {
+      "query": "Design the push notification and in-app banner for a streak reminder so it does not interrupt checkout",
+      "should_trigger": true
+    },
+    {
+      "query": "Make an iOS home screen widget for my habit streak, glanceable at small size",
+      "should_trigger": true
+    },
+    {
+      "query": "Audit this screen for accessibility: tap targets, contrast ratios, VoiceOver labels, fix with exact values",
+      "should_trigger": true
+    },
+    {
+      "query": "Build the push notification backend: queue, retries and FCM token management",
+      "should_trigger": false
+    },
+    {
+      "query": "Our analytics events are firing twice, fix the tracking schema and deduplication",
+      "should_trigger": false
+    },
+    {
+      "query": "Set up the analytics dashboard data pipeline in BigQuery with hourly refresh",
+      "should_trigger": false
+    }
+  ],
+  "note": "Trigger evals per agentskills.io optimizing-descriptions: 13 should-trigger (incl. notifications, home-screen widget and accessibility-audit phrasings) + 13 near-miss should-not-trigger (incl. push-notification backend, analytics tracking schema, logo brand guidelines, widget background-refresh implementation). Run each ~3x, trigger rate threshold 0.5, split 60% train / 40% validation fixed across iterations.",
+  "skill_name": "ui-ux-design-coding"
+}

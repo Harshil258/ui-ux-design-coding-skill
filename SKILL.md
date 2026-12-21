@@ -1,0 +1,299 @@
+# UI/UX Design Coding
+
+Use when building, coding, or reviewing any app screen, website, dashboard, widget, form, or interface. This is a complete design system distilled from deep study of 40+ UI/UX accounts (original catalogue 104 posts/60 deep-analyzed, plus 8 new accounts per polish hour) and official Apple HIG / Material 3 / WCAG sources; 112 proof frames in `screenshots/`. Detailed pattern catalogs live in `references/`.
+
+## Design tokens (start every project here)
+
+```css
+:root{
+  /* spacing: 8pt grid, only these values */
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:40px; --s6:48px;
+  --margin:16px;            /* one screen margin, every side */
+  --card-pad:24px;          /* card padding, equal all sides */
+  /* radius: nested rule outer = inner + padding */
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:20px; --r-pill:999px;
+  /* type scale */
+  --t-caption:12px; --t-label:13px; --t-body:14px; --t-body-lg:16px;
+  --t-title:18px; --t-h:24px; --t-display:31px;
+  /* motion */
+  --dur-fast:150ms; --dur:200ms; --dur-slow:300ms;
+  --ease:cubic-bezier(.22,1,.36,1); /* ease-out, never linear */
+  --press-scale:.96; --stagger:40ms;
+  /* targets */
+  --tap:48px; --tap-min:44px;
+  /* color roles (60-30-10) */
+  --bg:#F7F8FA; --surface:#FFFFFF; --ink:#14181F; --muted:#6B7280;
+  --accent:#2563EB; --danger:#DC2626; --success:#15803D;
+  --border:rgba(20,24,31,.08);
+  --shadow:0 8px 24px rgba(20,24,31,.08);
+}
+[data-theme=dark]{
+  --bg:#0E1116; /* near-black, never pure #000 */
+  --surface:#171C24; --ink:#F2F4F7; --muted:#A0A6AE;
+  --border:rgba(255,255,255,.08);
+  --shadow:0 8px 24px rgba(0,0,0,.4);
+}
+```
+
+Tailwind mapping: spacing `2,4,6,8,10,12` (=8–48px), `p-6` cards, `m-4` margins, `rounded-xl/2xl`, `h-12` buttons, `text-xs/sm/base/lg/xl/2xl`, `duration-200 ease-out`, `active:scale-[.96]`, `gap-2` in-group / `gap-6` between groups.
+React Native: same numbers as dp; `Pressable` with scale .96 on press; safe-area margin 16.
+
+## The repeated system (evidence: recurs across the catalogue)
+
+1. **8pt grid** — every gap/padding/size snaps to 8/16/24 (multiples of 8). Random numbers = messy.
+2. **Grouping by distance** — 8px inside a group, 24px between groups. Hierarchy without lines.
+3. **One margin** — 16px everywhere; everything aligns to one line.
+4. **Equal padding** — cards 24px all sides; unequal padding looks amateur instantly.
+5. **Nested radius** — outer radius = inner radius + padding between them.
+6. **One primary action** — if every button shouts, nobody knows where to click. One filled accent button per view; secondary = outline/ghost; destructive = red, clearly separated.
+7. **Tap targets** — 48px tall buttons, ≥8px apart; minimum 44pt anywhere.
+8. **60-30-10 color** — 60% neutral background, 30% secondary/surface, 10% accent. Accent is for action and selection only.
+9. **Quiet secondary layer** — labels, headers, metadata in muted grey, smaller; content carries contrast. Table headers quiet, not bold-black.
+10. **No pure colors** — no pure #000 background, no pure saturated chart colors in dark mode (soften: #FF1744→#FB7185, #00E676→#5EEAD4; grid lines ~7% white).
+11. **Soft depth** — 1px subtle border + soft tinted shadow; expensive look = restraint, not heavy shadows.
+12. **Motion with physics** — ease-out, 200–300ms, press scale 0.96, stagger list items 40ms, elements open from the tapped element, animate gaps closing on delete. Never linear, never instant pop-in.
+13. **Skeleton over spinner for feeds** — skeleton screens for content lists; spinners only for short actions.
+14. **User control** — "Load more" beats infinite scroll for control; badges inform with zero interruption; undo snackbar beats confirm dialogs for reversible actions.
+15. **Contrast ≥4.5:1** (WCAG AA) for text; never encode state by color alone (toggle gets check icon, error gets text).
+
+## Components
+
+### Buttons
+- Height 48px, radius 12–16px (pill for chips), label = verb + object ("Book Tue 8, 10:00", "Delete account" / "Keep", never Yes/No).
+- Hierarchy: primary filled accent → secondary outline → tertiary text/ghost. Price/total sits under or inside the primary CTA on checkout.
+- Sticky primary CTA at bottom on mobile flows. Disabled state: muted, still readable, explain why nearby.
+- Trend styles (use sparingly, one per app): glassmorphism, soft 3D, gradient, outline-glow. Consistency beats novelty.
+
+### Cards
+- Padding 24px, radius 16–20px, image radius = card radius − padding gap (nested rule).
+- Order: image → title (18px semibold) → meta (13–14px muted) → rating/price (price bold) → actions.
+- One card = one idea; whole card tappable when it navigates; actions inside don't fight the card tap.
+- Expensive look: more whitespace, fewer borders, one accent, aligned baselines.
+
+### Forms & inputs
+- Label 13px above field; field height ≥48px; 16px gap between fields; focus = 2px accent ring + 4px soft halo.
+- Inline errors under the field, in text (not color only), as the user leaves the field.
+- Toggles: ~200ms ease-out thumb slide, check icon in ON state, whole row tappable.
+- Sliders: 44pt thumb, value label visible, filled track = accent, rest = muted.
+- Reduce choices (Hick's Law): 12 options ≈ 2× decision time of 3. Group, default, or step the form.
+
+### Navigation
+- Mobile: bottom tab bar 4–5 items, icon + label, active = accent + filled icon; hide chrome on scroll down, reveal on scroll up.
+- Side nav (web/app): overlay (temporary), push (content shifts), rail (icons), expanded — pick by screen width and frequency.
+- Full-screen menu for brand moments: big type (31px+), staggered entrance 40ms.
+- Page transitions: slide for hierarchy depth, fade for peers, shared-element for detail. 200–300ms ease-out.
+
+### Tables & charts
+- Quiet header (muted, 13px), row padding 16px, numbers right-aligned, tabular figures.
+- Drop vertical gridlines; zebra or hairline separators only; highlight the one column that matters.
+- Charts: one accent series, rest grey; direct labels over legends; dark-mode softened palette (above).
+
+### Loading, notifications, pagination
+- Skeleton matching final layout for feeds/cards; typing dots / progress for chat & uploads; never block whole screen for partial data.
+- Toast/snackbar with Undo for delete/archive; badge counts for passive info; push only for time-sensitive, with streak/value framing.
+- Pagination: load-more button or infinite with position memory; progress dots/bars for onboarding steps.
+
+### Dark mode
+- Don't invert. Near-black bg (#0E1116), raised surface lighter than bg, muted text #A0A6AE, accent slightly desaturated/lightened, shadows become borders/glow.
+- Elevation = lighter surface, not bigger shadow.
+
+### Landing / pricing / conversion
+- Hero animation <1s, one message, one CTA; social proof near CTA.
+- Pricing: 2–3 cards, middle highlighted, saving shown on annual, 18px corners, price under button, feature list scannable.
+- 60-30-10 with accent reserved for CTA + key numbers.
+
+## Motion catalog (pick, don't stack)
+Scroll: fade-up, blur-in, zoom-out, parallax, sticky-stack, horizontal pan, text reveal, image scale. Transitions: slide, fade, morph/shared, circular reveal, flip. Micro: press .96, icon morph, bell ring, heart burst, toggle slide, delete collapse. Rule: motion explains where things came from/went; decoration-only motion gets cut. Respect `prefers-reduced-motion`.
+
+## Process for agents
+1. Tokens first (above), then layout grid, then components, then motion.
+2. Before/after test: same content/colors, spacing-only fix should already look clean.
+3. Review rubric — score each: spacing scale respected? one primary action? grouping clear? contrast AA? targets ≥44? motion ease-out 200–300ms? dark mode not inverted? empty/loading/error states designed?
+4. States are mandatory: default, hover, focus-visible, active, disabled, loading, empty, error, success.
+
+## References
+- `references/patterns-navigation-motion-components.md` — navigation/motion/component catalogs (264 rules)
+- `references/color-forms-tools-process.md` — palettes with hex, forms, tools, AI workflow (247 rules)
+- `references/palettes-landing-conversion.md` — landing/pricing/scroll effects (112 rules)
+- `references/hour1-new-accounts.md` … `references/hour5-new-accounts-*.md` — 40 accounts beyond the original catalogue, rules with proof frames, [P] primary / [S] synthesis
+- `references/hour3-new-accounts-paywall-fintech-health.md`, `references/hour4-new-accounts-commerce-social-ai-maps.md` + `references/hour4-authoritative-commerce-ai-maps-skills.md`, `references/hour5-authoritative-notifications-widgets-accessibility.md` — flow evidence + official-source verification (unverified flagged)
+- `references/hour4-eval-results.md`, `references/hour5-eval-sharpening.md` — eval runs, sharpening audit, fresh-context protocol
+- `references/hour2-platform-specs-ios-android.md` — verified Apple HIG + Material 3 numeric specs, unverified items flagged
+- `references/component-code-recipes.md` — component anatomy/states/code in 5 stacks, OTP + flip-card frame sequences
+- `references/hour2-skill-engineering.md` + `scripts/` (contrast, token lint) + `evals/` — skill structure, tested checkers, eval protocol
+- `references/ride-hailing-map-flutter.md` — ride-hailing map/sheet/tiers/tracking flow + Flutter implementation (added 2026-12-21)
+- `references/fashion-variant-picker-commerce.md` — size/color variant picker states, stock honesty, sticky Add-to-Bag bar, before/after audit method (added 2026-12-21)
+- `references/flutter-animation-settling-complete-account.md` — complete 80-reel Flutter account: animation grammar, settling system, choreography recipes, per-reel appendix (added 2026-12-21)
+- `screenshots/` — 112 reference frames (spacing, cards, dark mode, buttons, navigation, tables, charts, loading, notifications, pagination, OTP, icons, theme picker, drawer, empty states, paywall/fintech/health, commerce/social/AI/maps, widgets/toasts/tokens)
+
+## Precise definitions (measurable, no vibe words)
+- **Clear hierarchy**: exactly one element per view is largest+boldest; title ≥18px semibold, body 14-16px, meta 12-13px muted. If two elements compete at same size/weight/color, hierarchy fails.
+- **Quiet secondary**: muted color token, ≥4.5:1 contrast, smaller than content, never bold-black. Headers/labels/metadata only.
+- **Soft depth**: 1px border at 8% ink + shadow blur ≥3× offset, opacity ≤10%. No hard drop shadows.
+- **Premium/expensive look**: whitespace ≥24px around key content, ≤1 accent color per view, aligned baselines, equal padding. Measurable, not a feeling.
+- **60-30-10**: ~60% of pixels neutral bg, ~30% surface/secondary, ≤10% accent. Accent pixels only on action/selection/key number.
+- **Nested radius**: outer = inner + gap. Card radius 20px, padding 24px → image radius max(8, 20-12)=8px when image inset is 12px; if padding ≥ outer radius, use inner radius 8-12px directly (never negative).
+- **8pt grid scope**: spacing/size/position snap to 8; typography and tap-minimum (44pt) are exempt by platform convention.
+
+## Motion specification schema (every motion must define all fields)
+| Pattern | Trigger | From → To | Duration/Easing | Exit | Reduced-motion |
+|---|---|---|---|---|---|
+| Press feedback | pointer down/up | scale 1 → .96 → 1 | 120ms ease-out | reverse on release | opacity .8 instead |
+| Fade-up entrance | enters viewport ≥20% | opacity 0, y+16 → 1, y0 | 300ms cubic-bezier(.22,1,.36,1) | none (once) | opacity only |
+| List stagger | list mount | each item fade-up, delay i×40ms, cap 8 items | 300ms ease-out | — | no stagger |
+| Page slide (depth) | navigate deeper | x+24, opacity 0 → x0, 1 | 250ms ease-out | reverse slide | crossfade 150ms |
+| Shared element | tap card → detail | card bounds → hero bounds, radius morph | 300ms ease-out | reverse to card | crossfade |
+| Toggle | tap row/switch | thumb x0→x20, track muted→accent, check fades in | 200ms ease-out | reverse | instant state + icon |
+| Delete collapse | swipe/delete confirm | height→0, opacity→0, gap closes | 250ms ease-out + Undo snackbar 5s | undo restores | instant + undo |
+| Skeleton shimmer | data loading >300ms | gradient x-100%→100% loop | 1200ms linear loop (only linear allowed) | crossfade to content 200ms | static skeleton |
+| OTP success | correct code entered | cells accent border → check morph → navigate | 200ms + 400ms hold | — | check + navigate |
+| Bottom sheet | tap filter/action | y+100% → y0, scrim 0→40% | 300ms ease-out, drag-dismiss | slide down 200ms | fade |
+Rules: motion explains origin/destination; interruptible (user can tap during); skippable on repeat; never linear except shimmer/progress; respect prefers-reduced-motion.
+Frame evidence: screenshots/ contains 112 frames incl. motion-topic thumbnails. No video URL exists in any instagram-cli surface (verified hours 2–5), so multi-frame start/mid/end strips could not be extracted from that route; motion is specified above as described sequences (trigger, from→to, duration, easing, exit, reduced-motion) — do not claim frame-strip proof.
+
+## New-account rules (hour 1, 8 accounts, 31 rules)
+Jakob's law placement (Save/Cancel where users expect), error prevention over error messages, 5s undo grace for sends, scroll signifiers (peek next item), grayscale-first color workflow, sidebar 240/80px rail with tooltips, OTP auto-advance + success sequence, Caps-Lock warning, live consequence preview, animation principles (anticipation, follow-through, interruptible). Full evidence: references/hour1-new-accounts.md.
+
+## Platform specs iOS vs Android (hour 2, official HIG + Material 3)
+Full verified tables + source URLs: `references/hour2-platform-specs-ios-android.md`. Numbers below are from opened official pages; anything else in that file marked unverified must be re-checked before quoting as official.
+- **Tap target**: iOS hit region ≥44×44pt; Android ≥48×48dp, ≥8dp between targets. Cross-platform compromise: design 48 tall/wide, never below 44.
+- **Type**: iOS default body 17pt, minimum 11pt, Dynamic Type styles (Large Title→Caption), line-height baked into styles; M3 5 roles×3 sizes, line-height ~1.2× display/headline/title, ~1.5× body/label, buttons label-large. Support 200% text scaling without clipping (test, don't assume).
+- **Shape**: M3 radius scale 0/4/8/12/16/20/28/32/48/full; inner = outer − padding (same nested rule). Dialogs 28dp radius, 280–560dp wide, 24dp padding.
+- **Lists**: M3 rows 56/72/88dp by content; ≥88dp or ≥3 lines top-aligns.
+- **Navigation**: tab/nav bar is navigation, never actions; 3–5 destinations, icon+label (single word iOS), one always active; iOS filled SF Symbols, Android active indicator pill.
+- **Buttons**: M3 default 40dp tall fully-rounded, 16dp small padding, 20dp icon — but our 48px CTA height wins on mobile flows (exceeds both minimums); iOS 1–2 prominent per view, preferred choice distinguished by style not size, never primary+destructive together.
+- **Sheets**: iOS detents medium≈half / large=full, grabber, swipe-dismiss, Cancel leading / Done trailing; M3 bottom sheet max 640dp wide, top margin 72dp, handle padding 22dp.
+- **Motion**: M3 easing — emphasized-decelerate cubic-bezier(.05,.7,.1,1), emphasized-accelerate (.3,0,.8,.15), standard (.2,0,0,1), standard-decelerate (0,0,0,1), standard-accelerate (.3,0,1,1); durations short 50–200 / medium 250–400 / long 450–600 / extra-long 700–1000ms. Our 150/200/300 + (.22,1,.36,1) sits inside M3 short/medium; use M3 emphasized-decelerate for Android-native feel, spring for iOS gesture-tracking.
+- **Elevation/color**: M3 6 levels 0..+5 (resting 0–+3, +4/+5 hover/drag), scrim 32%; color roles primary/secondary/tertiary/error + container + on-* pairs, surface + 5 surface-containers — always pair on-X text on X. iOS semantic label/background colors, dark base vs elevated backgrounds.
+- **Contrast**: ≥4.5:1 small text, ≥3:1 large (both platforms); iOS dark-mode guidance: strive 7:1 for custom small text.
+- **App icon iOS**: 1024×1024, square→rounded mask, default/dark/clear/tinted appearances.
+Decision rule: platform-adaptive chrome (nav, sheets, back gesture, haptics), shared tokens/content; never ship iOS tab bar styling on Android or M3 FAB on iOS.
+
+## Component recipes (hour 2)
+`references/component-code-recipes.md`: tokens in RN/Flutter/SwiftUI/Compose/Tailwind; anatomy+states+code for button, card, text field, OTP (frame sequence), bottom sheet, list/settings row, tab bar, toggle; mandatory loading/empty/error/success/partial states; flip-card motion (rotateY 0→180, 450ms, scale 1.02 at 90°); anti-pattern list; mobile process research→flow map→grayscale wireframe→tokens→components→motion→handoff→QA at 360×800 + 390×844, dark, 200% text, reduced motion.
+
+## Verification loop (mandatory)
+1. Render screen. 2. Screenshot at phone size. 3. Score rubric 0/1 each: scale, grouping, margin, equal padding, one primary, targets ≥44, contrast AA, motion spec complete, states (loading/empty/error/disabled), dark mode. 4. Fix lowest scores, re-render. Ship only at ≥9/10.
+- Run `python3 scripts/contrast.py --pairs` after any token/color change; every text pair must pass AA (≥4.5:1). Ad-hoc: `python3 scripts/contrast.py '<fg>' '<bg>'`. (Hour 2 caught --success #16A34A at 3.30:1 → fixed to #15803D, 5.02:1; palette now 14/14.)
+- Run `python3 scripts/token_lint.py <file>` on produced CSS/TSX/JSX; zero off-token spacing/radius/duration/linear-easing before shipping.
+- Evals in `evals/` (12 output prompts, 82 numeric assertions + 26 trigger queries); protocol in `evals/README.md` — grade outcome assertions, never process; compare with-skill vs baseline.
+
+## Mobile flows (hour 2, 8 new accounts, 26 rules)
+Full evidence: `references/hour2-new-accounts-mobile-flows.md` (18 new frames, 58 total; no video URL exists in instagram-cli surfaces, so multi-frame strips need browser extraction — candidates listed there). Rules marked [synthesis] in the reference are anchored inferences, not primary posts.
+- **Confusion budget, not click budget**: 1 decision/screen in onboarding/auth/paywall, progress + back always visible, signup <60s. Clear 5 steps beats confusing 2.
+- **No hidden fees**: every charge a visible bill line ≥13px; total = sum of visible lines, checkable by eye; nothing material only in a tooltip. Paywall same rule: plan, renewal price/date, trial-end, cancel path, restore link, close ≥44 — all on the CTA screen, price ≥24 semibold.
+- **Express checkout first**: wallet button 48–56 tall full-width above fold, total inside button; card form is fallback.
+- **Permission priming**: in-app pre-prompt (benefit ≤6-word headline, real-size example, Turn on / Not now) after first value moment, never cold on first launch — OS prompt is one-shot.
+- **Onboarding**: ≤3 cards, one outcome + one visual + ≤2 lines each (headline 24–28, body ≤90 chars), dots + Skip ≥44 + 48 CTA, guest path when content allows; signup separate and minimal.
+- **Empty = next action**: never "No data yet"; icon ≤120, headline 18, one muted line, one 48 CTA, chrome stays visible.
+- **Named loading**: object-tied labelled animation, show after 300ms, min display 500ms, success check morph 200ms + 400ms hold, retry in place. Live numbers: tabular figures, fixed slots, count 300–500ms, ≤1 update/s, zero layout jitter.
+- **Theme picker**: swipeable ~80%-width preview cards with peek, live re-theme, dots, sticky 52 pill Save enabled only when changed.
+- **One primary nav**: bottom tabs 4–5 OR drawer 280–320 (250–300ms, scrim 40%), never both as equals; FAB 56 only for the single create action.
+- **Utility apps**: one-tap core control ≥120 diameter center-screen, status word ≥20 readable at arm's length.
+- **3D tilt budget**: rotateX/Y ≤10°, perspective 800–1000, spring return 300ms, off under reduced-motion/low-end, never on text-heavy cards.
+- **App icon**: one glyph 60–80% of canvas, ≤3 colors, no text, ~10% safe margin, test 60/40/29pt + grayscale. Splash = icon glyph 96–120 on first-screen bg, <1s, no spinner, no artificial delay.
+- **Mobile type floor**: reading body ≥16pt, line-height 140–180%, ≤70–80 chars/line, ≤2 families. (Token body 14 is for dense secondary/label text only — primary reading text uses body-lg 16.) Centered text ≤2–3 lines only; ≥4 lines left-align.
+- **Psychology with ethics line**: ratings with counts near CTA, setup checklist 3–5 items with % (Zeigarnik), key actions first/last, designed success peak; never fake scarcity/countdowns.
+- **Color = strategy map**: one job per hue (blue trust, green success, red destructive-only, purple premium), destructive red never reused as brand CTA.
+- **Handoff = flows + annotations + 5 states/screen (ideal/loading/empty/error/partial) + prototype**, tokens named; screens alone fail handoff.
+
+## Paywall, fintech & health flows (hour 3, 8 new accounts, 30 rules)
+Full evidence: `references/hour3-new-accounts-paywall-fintech-health.md` (18 new frames, 76 total). [S]=synthesis anchored in adjacent evidence, [P]=primary post.
+- **Paywall anatomy order** [S]: close ≥44 top corner → outcome headline 24–28 → ≤4 benefit rows (icon 24 + ≤6 words) → plan cards (selected = 2px accent border + filled radio; price ≥24 semibold, per-month equivalent + billed total both shown) → trial timeline if trial → CTA 52–56 with price in label → restore/terms/cancel line ≥13px. Never pre-select the most expensive plan silently; annual saving % must be arithmetic-true.
+- **Trial timeline** [S]: 3 nodes — Today (full access, ₹0), Day X−2 (reminder), Day X (charged ₹Y) — vertical, icon+date+one line each; kills "surprise charge" refunds better than fine print.
+- **Cancel parity** [S]: cancelling takes ≤ the taps subscribing took; one save-offer screen max, decline button same size/contrast as accept; confirmation states exact access-end date.
+- **Fintech onboarding** [P]: one branching question before KYC (personal/business), justify every field with a one-line why under it, progress as "Step 2 of 5 · ~2 min left", verification wait-state contract (what's happening, how long, what happens next, notify-me), regulatory/licence block adjacent to CTA not buried in footer.
+- **Money screen trust quartet** [P]: balance hero (≥32 semibold, tabular), masked account id, last-sync timestamp, one-tap hide-balance eye. Celebrate outcomes (goal reached), never transactions (no confetti on spend).
+- **Card input** [S]: auto-format 4-4-4-4, detect brand from first digits, expiry MM/YY auto-slash, numeric keyboard, error inline at field, never clear entered digits on error.
+- **Biometric** [S]: offer after first successful password login, not during signup; fallback PIN always visible; explain what is stored (on-device only) in one line.
+- **Health** [P]: medication schedule = time-ordered list, dose confirm is one 48+ tap with undo; metric hero number + spark bars, unit always attached, abnormal range shown as band not color-only; clinician schedule day-column with now-line.
+- **Splash** [S]: ≤1.5s, icon glyph on first-screen bg, no spinner, no logo animation >600ms, deep-link/restore state beats splash.
+
+## Platform verification update (hour 3, official sources)
+Appended to `references/hour2-platform-specs-ios-android.md` §Hour 3 verification.
+- **M3 type scale verified**: display 57/64·45/52·36/44, headline 32/40·28/36·24/32, title 22/28·16/24·14/20, body 16/24·14/20·12/16, label 14/20·12/16·11/16 (size/line-height dp).
+- **M3 switch verified**: track 52×32dp, outline 2dp, handle 16 unselected / 24 selected+icon / 28 pressed, target 48dp.
+- **Android adaptive icon corrected**: layers 108×108dp, safe zone 66×66dp (72dp is masked viewport, NOT safe zone — design logo 48–66dp inside 66).
+- **iOS verified**: control default 44×44pt / min 28×28pt; Dynamic Type body 14/19 smallest-standard → 28/34 accessibility, >300% at AX5 — layouts must survive it; Reduce Motion = cut zoom/scale/peripheral/repetitive, fades over axis transitions, no blur animation; haptics = notification/impact/selection generators, optional, never overuse.
+- **Still unverified — do not quote as official**: iOS tab/nav bar height (49/44pt unconfirmed; tvOS 68pt is not iOS), M3 text-field 56dp, M3 elevation dp mapping, M3 nav-bar 80/64dp. Use our tokens (48 CTA, 16 margin) and flag these in reviews.
+
+## Commerce, social, AI chat & maps (hour 4, 8 new accounts, 30 rules)
+Full evidence: `references/hour4-new-accounts-commerce-social-ai-maps.md` (18 new frames, 94 total) + `references/hour4-authoritative-commerce-ai-maps-skills.md` (12 official sources, 67 verified numeric mentions, 8 unverified flagged — do not quote those as official).
+- **Checkout element budget** [verified Baymard]: ideal 12–14 form elements (7–8 fields) vs average US 23.48 elements; every extra field must justify itself. Total cost incl. fees/shipping visible before payment step (40% abandon over extra costs excl. browsing); guest checkout first (18% abandon on forced account); express wallet above card form.
+- **Checkout order**: address → item strip → payment (saved-card selector beats payment-logo row) → itemised breakdown incl. $0.00 rows, total = sum of visible lines → sticky CTA "Pay ₹X" 48–56. Discount = quiet row, never a second primary. Heading must match section content (mislabeled heading = anti-pattern proof in hour4 file).
+- **Product grid card**: image → name → price → circular "+" add (≥44 target); category pills, not dropdown filters; header budget = logo + search + cart only.
+- **Confirmation**: amount + recipient + date/time + receipt/next step — never bare "Payment successful".
+- **Tracking sheet hierarchy**: ETA hero ("Arriving 9:52 PM", latest bound) → segmented progress + status sentence → rider/driver row → compact order/receipt; cancel = quiet red text, separated. Map stays interactive; attribution padding iOS 7pt sides / 10pt top-bottom, card 10pt above bottom [verified HIG]; cluster radius/pin size unverified — use ≥44 targets, label [S].
+- **Social/feed**: labeled tab bar, center create only if creation is core; Follow filled vs Message outline (one primary per profile header); settings grouped Account/Preferences/Support with inline values; hero metric first on scannable cards.
+- **AI chat** [HIG qualitative, no official numbers — numeric values are synthesis]: disclose AI, user control always (stop, retry, edit/regenerate, revert), confirm before irreversible actions, scope claims (hallucination warning where stakes high), specific latency status ("Reading your file…", not spinner-only), privacy line. Layout [S]: greeting + ≤3 mode cards + recents + sticky composer/Start pill; streaming text with faded tail, stop button replaces send while generating; citations as tappable source chips when sources exist.
+- **Wallet buttons** [verified Google Pay]: 8dp clear space, ≥90dp wide (≥152dp "Buy with…"); Apple Pay primary but never sole option, 60×60pt icon minimum context.
+
+## Forms accessibility contract (hour 4 eval fix — was missing, caused only with-skill failures)
+- On failed submit: move focus to first invalid field (or error summary with anchor links to each field); never leave focus on submit button.
+- Wire `aria-invalid="true"` + `aria-describedby="<field>-error"` (web) / accessibility hint+error announcement (native); error text ≥4.5:1, icon+text, not color-only.
+- Autocomplete/inputmode table (mandatory values): name `autocomplete=name`, email `email`+`inputmode=email`, card `cc-number`+`inputmode=numeric` format 4-4-4-4, expiry `cc-exp` MM/YY auto-slash, CVC `cc-csc` numeric, ZIP `postal-code`, tel `tel`. Never clear entered digits on error; forgive spaces/dashes in card/phone parsing.
+- WCAG 2.2 [verified]: target ≥24×24 CSS px floor (our 44/48 exceeds it), redundant entry (don't re-ask known data), accessible authentication (allow paste, no cognitive-function-only test), focus indicator ≥2px perimeter 3:1, dragging alternatives for slider/sheet actions.
+- Paywall CTA 52–56 tall is a sanctioned exception to h48 token (conversion surface); all other CTAs 48.
+- token_lint (hour 5) also flags sub-44px interactive heights (min-height always; height/h-* when the line names an interactive element) — widths and non-interactive heights are not checked, so verify target width/spacing in the rubric. Duration 250ms is sanctioned (page slide) in lint set {120,150,200,250,300,1200-shimmer}.
+
+## Eval results (hour 4)
+`references/hour4-eval-results.md`: with-skill 19/21 vs simulated baseline 12/21 on paywall/checkout/filter-sheet (baseline simulated, not independent run — fresh-context full 10-prompt run still owed). Delta concentrated in numeric specificity + motion/reduced-motion completeness. Recipes §14–17 added: paywall, KYC stepper, card-input, medication-list (`references/component-code-recipes.md`, 384 lines).
+
+
+## Notifications, widgets, accessibility & tokens (hour 5, 8 new accounts + official verification)
+Full evidence: `references/hour5-new-accounts-notifications-widgets-accessibility.md` (32 rules, 18 new frames, 112 total) + `references/hour5-authoritative-notifications-widgets-accessibility.md` (35 verified fact-groups, 13 unverified flagged — do not quote those). Evals sharpened: 12 cases/82 assertions, 26 trigger queries (`references/hour5-eval-sharpening.md`); fresh-context independent with/without run still owed — protocol in that file, no scores claimed for it.
+- **Interruption taxonomy before copy** [P]: badge (passive) → in-app banner/toast → push → modal dialog; pick the lowest surface that works. Toast timing tiers: info 4–5s, warning 7–8s, error persists until dismissed; max 3 stacked; spring in (damping ~20, stiffness ~180), mobile top, never center-screen; color + icon + text, never color-only (proof: hour5-designmotionhq-toasts-done-right.jpg).
+- **Push permission is earned** [P]: soft pre-prompt after first value, naming the concrete gain ("Know when your order ships — one message, nothing else"), Turn on / Not now; iOS gives one system chance. Push copy <50 chars, trigger-based, no app name in title (proof: hour5-theglidestudio-notification-permission.jpg, hour5-ux-amish-push-notifications-guide.jpg).
+- **iOS interruption levels** [verified HIG]: Passive/Active never break Focus or Ring/Silent; Time Sensitive breaks Focus + scheduled delivery, not Ring/Silent, only for events within 1 hour; Critical = health/safety only. Marketing: explicit opt-in, never Time Sensitive, in-app notification settings screen required.
+- **Android channels** [verified]: mandatory API 26+, one channel per type, importance user-owned after creation (HIGH 4 sound+heads-up / DEFAULT 3 sound / LOW 2 silent / MIN 1 / NONE 0) — wrong initial importance is permanent. Copy: title ≤30 chars, body ≤40, ≤3 actions expanded. iOS has NO official title/body/action limits — do not invent them.
+- **Notification list** [P]: identity visual (avatar/logo) not a bell icon, day grouping + relative time (1h/2h), proximity over divider lines (finance lists may keep dividers for scannability) (proof: hour5-glean-ux-notification-redesign.jpg).
+- **Widgets** [verified]: iOS small/medium/large on iPhone (393×852 screen: 158×158 / 338×158 / 338×354pt), 16pt margin (11 tight), type ≥11pt never rasterized, update animation ≤2s, design per family not stretched. Live Activities: 8h active + ≤4h Lock Screen (12h max), no network/location in sandbox, all 5 presentations mandatory. Android: size in cells, verify dp — portrait ≈(73n−16)×(118m−16), landscape ≈(142n−15)×(66m−15); layout must survive full resize range.
+- **Accessibility numbers** [verified]: contrast by size — Apple ≤17pt → 4.5:1, 18pt or bold any size → 3:1; Android <18sp or bold <14sp → 4.5:1. Padding ~12pt bezeled / ~24pt non-bezeled around iOS controls. Text scaling to 200% both platforms (Android 14+ nonlinear; sp for text/lineHeight, never padding). Screen-reader label = purpose only, no control type in label, decorative images excluded. WCAG 2.2: focus never entirely obscured by sticky UI (AA), every drag needs a single-pointer alternative (keyboard alone doesn't count).
+- **Token architecture** [P]: hex → primitive → semantic; components bind semantic tokens only, never primitives; naming grammar color-element-priority-state; five foundations (color roles, spacing, type 28/20/16/13, nested radius outer=inner+padding e.g. 24=8+16, two shadow levels) (proof: hour5-memorisely-token-naming.jpg, hour5-designmotionhq-five-tokens.jpg). Note: token spacing base 4 in sources vs our 8pt grid — 8pt values are a subset, keep 8 for layout, allow 4 half-step only inside components.
+- **Dashboard** [P]: 3-KPI row (value + signed delta + micro-bar), one hero chart + range switcher, scrub tooltip with exact value; chart type matched to question (trend=line, compare=bar, part-to-whole=stacked/donut ≤5 slices) (proof: hour5-kadapps-mobile-analytics-dashboard.jpg).
+- **Settings as system** [P]: profile card → grouped sections → isolated red logout; inline toggles (instant save) vs explicit Save for multi-field; settings search when ≥20 rows; danger zone typed-confirm (proof: hour5-designmotionhq-settings-system.jpg, hour5-byandrej-settings-screen.jpg).
+- **Search/filter** [P]: recent + trending before typing, filter chips with counts, applied filters visible and individually removable, zero-results = suggestion + clear-filters CTA, never blank (proof: hour5-byandrej-search-screen.jpg).
+
+## Ride-hailing map flow (Flutter, added 2026-12-21)
+Full evidence + Flutter patterns: `references/ride-hailing-map-flutter.md` ([P] observed screens, [S] synthesis; no frame extractable from media surfaces, motion = described sequences).
+- **4 states, 1 decision each**: intent (greeting + "Where to next?" + search-as-button + saved places + usual-ride shortcut) → destination search (autofocus, recents first, select = advance, no confirm screen) → choose ride → live tracking (reassurance only, no decision).
+- **Map is background, sheet is interface**: `Stack[map, DraggableScrollableSheet]` detents peek ~35% / half ~55% / full ~90%, snap, 300ms easeOutCubic; map camera padding follows sheet extent so route/pins never hide under sheet; camera animates, never cuts; route polyline 4–5px accent with casing stroke; car marker lerps between GPS fixes (1s linear geo interpolation exempt from ease-out rule), rotates to heading.
+- **Choose ride = money screen**: 3–5 tier radio cards (72–88 tall): name + ≤4-word benefit + price + labeled pickup ETA ("2 min away"); selected = 2px border + filled radio + tint (never color-only), 150ms; route summary header tappable to edit; sticky Confirm 52–56 verb+tier/price ("Confirm Comfort • AED 36"), payment row above CTA; preselect usual/mid tier, never priciest silently; surge/fees visible lines, price shown = price charged.
+- **Tracking hierarchy**: ETA hero ≥28 (latest-bound), driver photo+name+rating/trips, car + plate chip ≥16 letter-spaced (matched in real world), status sentence + segmented progress, call/message/share equal 48+ buttons, cancel quiet-red separated ≥24 with fee consequence before confirming; safety/share ≤2 taps.
+- **Flutter**: flow state machine (intent→search→choose→tracking), map layer isolated (`RepaintBoundary`, no whole-page rebuild on sheet drag), implicit animations first (`AnimatedSwitcher` sheet content, `Hero` search expand), tier `Semantics(selected, inMutuallyExclusiveGroup)`, ETA `liveRegion` throttled, all critical info also in text (never map-only), 200% text + low-end Android test.
+
+## Flutter animation & settling system (complete-account study, 80 reels, 2026-12-21)
+Full evidence: `references/flutter-animation-settling-complete-account.md` (all 80 reels per-reel appendix; [O] observed / [S] synthesis / ND not described; no frame strips extractable, durations are reconstruction recipes, never observed).
+- **Grammar**: home/list → detail → commit → payoff; payoff = CTA/label morph in place (Reserve→Reserved, Dose logged), never navigate away to confirm; **return trip** — hub visibly reconciles (92%→100%, score updates).
+- **Selection = re-skin**: mood/plan/chip choice interpolates hero colour/face/score/copy (250ms [S]), selected never colour-only.
+- **Settling**: fixed geometry, swapping content — ring centre/featured card/rows never reflow on state change; hero object → stat trio → list; sticky CTA; chips replace content in place.
+- **Alive numbers**: count-up 300–500ms tabular fixed slots; celebration particles only at commit, once; ambient motion only on hero/voice/success, never data screens; sheets rare/purposeful, full-screen flow default.
+- **Spring honesty**: spring/elastic/peek-&-settle named in ~4/80 kit reels only — overshoot ≤6%, damping ~20/stiffness ~180 [S], picker/hero only, dense lists settle flat.
+- **Flutter**: implicit first (`AnimatedSwitcher` keyed morphs, `AnimatedContainer` re-skin, `TweenAnimationBuilder` count-up/ring), one controller + `Interval` stagger for entry (hero→stats→list→CTA, 40ms), `CustomPainter` hero in `RepaintBoundary`, flow state machine, reduced-motion + semantics for every payoff.
+
+## Fashion variant picker / product detail (added 2026-12-21)
+Full evidence: `references/fashion-variant-picker-commerce.md` ([P] observed before/after carousel, [S] synthesis; no frame exposed, anatomy from caption+narrative).
+- **State on the control**: stock lives on each size — sold out greyed + "Sold out" text, low stock "Only 2 left" orange text inside its card, selected = 2px dark ring (accent saved for CTA). Never identical options + 9px footnote; cover test — picker alone must answer availability.
+- **Sold-out stays visible** in scale order XS→XXL, equal card heights, wrap don't scroll-hide; "Notify me" converts dead end. Low-stock only when true and ≤3–5; fake scarcity banned; orange small text must pass 4.5:1.
+- **Never color-only**: every state = text + treatment, grayscale-distinguishable; radio-group semantics, label includes stock ("Size M, only 2 left").
+- **Color named in text** ("Color: Camel") + ringed swatch (2px ink ring, 2px offset, border on light swatches); stock is per color×size variant.
+- **Name+price one line**, fabric/care quiet under it. **Sticky bar = heart + Add to Bag only** (52–56); no-size tap prompts/scrolls to picker, never silent disabled; added morphs in place + badge.
+- **Redesign audit**: "What does the backend know that this screen makes the user guess?" Move each hidden fact onto its decision control; design component states, not one screen.
+
+## Before/after redesign system (complete-account study, 125 posts, 2026-12-21)
+Full evidence: `references/before-after-redesign-system-complete-account.md` (278 fetched, recent 100 + top 25 deep-read, [O]/[S] marked; no frames exposed, motion specs absent in source — do not attribute any).
+- **Answer burial is the core flaw**: the screen knows the one answer (price after trial, platform, true total, stock, balance, arrival) and buries it in 8–13px grey under a promo. Audit: "What does this screen know that it makes the user guess, squint for, or tap to reveal?"
+- **Invert, don't add**: same content re-ranked in exactly four changes — promote the one answer first/biggest/on-the-control (ranked by user's next physical action), attach its state sentence ("On time · Platform confirmed", "Charged on Dec 7"), flatten tiles/banners to plain rows with value at right, demote the shout to one quiet row (never delete business content).
+- **One CTA**: filled, sentence-case, verb+object, bottom bar carries price+date in commerce; secondaries quiet links or calm equal pair; **design the exit** ("Not now", "Save for Later", two-tap cancel = trust feature).
+- **Pricing honesty**: largest number = amount actually paid + period + charge date; unit math demoted but converted ($1.15/week second line, 18% = $5.11); price never without its condition; trust = specifics with denominators, never adjectives.
+- **Copy**: sentence case, specifics over categories ("Arrives Thursday, Dec 3"), relative time when waiting, complete glanceable answer sentences.
+- **Gaps not to inherit**: source shows no loading/empty/error states, no motion specs, confounded A/B polls with no verdicts — design those from this skill's other sections.
+
+## Light vs dark, background weight & element settling (complete-account study, 140 posts, 2026-12-21)
+Full evidence: `references/light-dark-background-settling-complete-account.md` (140 fetched, all media-understood in 4 passes, 5 empty excluded; [O] observed / [S] synthesis; no frames exposed).
+- **Comparison validity**: caption ≠ screen proof. The studied post's caption claimed light-vs-dark; the image was AI-vs-human with different person/month/metric per side, score held at 78%. Hold data constant, change only the named variable; extract layout grammar, never efficacy claims.
+- **Theme = token swap, never re-layout**: identical skeleton/geometry/copy/nav in light and dark; only tokens change (bg #F7F8FA→#0E1116, surface #FFF→#171C24, ink #14181F→#F2F4F7, muted #5B6472→#A0A6AE, accent lightened/desaturated ~10–15% in dark, shadow→border+surface step, ring track ink8%→white10–12%). If dark mode moves anything, it's a bug. Theme follows domain: dark=finance/utility focus, light-soft=health/commerce calm.
+- **Visual weight budget [S]**: background 55–70% of pixels but ~10% of attention (mood + contrast floor, then disappear); text 5–10% of pixels, ~45% of attention (the answer); cards ~15%, data-viz ~15%, icons/imagery ~10%, nav/CTA ~5% at rest. Emotion lives in background+imagery, clarity in text — never reverse. Gradient behind text ≤8–10% lightness travel, test contrast on both stops; decision text always ink, never muted; blur test must show only hero + CTA + nav.
+- **Health data without clutter**: greeting → calendar strip (today=filled pill, selected=ring, completed=dot — three states, three treatments) → hero score ring + state sentence → 2–4 metric cards (value+unit+severity word; pollen/UV colour is decoration, word is data) → recommendation card → labelled bottom nav. One viz per section, goal beside value, tabular fixed slots.
+- **Element setting order**: layer stack background → tint zones → cards → viz → text/icons → sticky nav/CTA → overlays. Vertical: header → calendar/search anchor → hero card (fixed height) → metric row → list → fixed nav (content padding clears it). Entrance: bg instant, header 150ms, hero rise 8px/250ms, metrics stagger 40ms, nav/CTA from frame 1; theme switch cross-fades tokens 200–300ms, geometry frozen. Fixed frame, content swaps — state change moving a fixed element is a defect.
+- **Flutter**: one `ThemeExtension` token set ×2 with `lerp` for theme cross-fade; no brightness branching in layout; ring `CustomPainter`+`TweenAnimationBuilder` in `RepaintBoundary` with semantics label; severity = icon+word row, never dot alone.

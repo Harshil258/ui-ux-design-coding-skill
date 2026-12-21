@@ -1,0 +1,5 @@
+name: "ui_ux_design_coding"
+title: "UI/UX Design Coding"
+description: "Use this skill when building, coding, reviewing, or fixing any mobile app or web interface — screens, dashboards, forms, paywalls, onboarding, bottom sheets, settings, empty/loading/error states, dark mode, or motion/animation — even if the user only says a screen looks messy, amateur, or doesn't convert. Provides design tokens (8pt spacing, radius, type, color), component anatomy and states, motion specs with duration/easing, accessibility rules (44pt targets, WCAG contrast), code for React Native, Flutter, SwiftUI, Kotlin Compose, Tailwind and CSS, and a scored review rubric. Do not use for backend APIs, database schema, logo design, marketing copy, or analytics."
+category: "Work and knowledge"
+include_in_prompt: true

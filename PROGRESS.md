@@ -1,0 +1,87 @@
+# 5-Hour Polish Progress (2026-12-21 04:52-09:52 IST)
+## Hour 1 (04:52-05:52)
+- Audit: motion lacked frames/specs, vague definitions, contradictions (radius/padding/type), 1 code block, no evals. references/hour1-audit-github.md
+- GitHub skill guidance: progressive disclosure, description=what+when+triggers, domain references, scripts, evals with/without skill.
+- 8 new accounts studied (ui_gradient 763k, janm_ux, uiadrian, abhidesigns__, creative_vaani, uiux.build, gautam.designn, alexbuildsui), 33 deep reels, 31 new rules, 20 new thumbnails (40 total). references/hour1-new-accounts.md
+- SKILL.md: precise definitions, motion spec schema table (10 patterns), verification loop added.
+## Gaps for Hour 2
+- Multi-frame motion strips via browser video extraction (flip-card, OTP, scroll, transitions)
+- Domain reference restructure + TOCs, dedupe
+- Component code recipes (React/Tailwind/RN/Flutter), tokens assets
+- contrast.py + token-lint.py scripts, evals/
+- More accounts + mobile app end-to-end process (onboarding, auth, paywall, settings)
+
+## Hour 2 (05:52-06:52)
+- 8 NEW accounts (xitij 244k, uiuxdailytips 298k, uiuxcreative, ux.alok, flutterdaily, ux_meta, ui.pixel, ux_coach); 16 screened, 32 media-understanding, 26 new mobile-flow rules, 18 thumbnails (58 total). references/hour2-new-accounts-mobile-flows.md. Motion frames: NO video URL in any instagram-cli surface (posts/media-understanding/zeitgeist thumbnail-only) — browser extraction candidates listed in file.
+- Authoritative specs: Apple HIG + Material 3 opened official pages; verified tap 44pt/48dp, M3 radius/easing/duration/dialog/list/sheet numbers, iOS type/icon; unverified items explicitly flagged. references/hour2-platform-specs-ios-android.md (538 lines)
+- Skill engineering: agentskills.io triggering + eval protocol; built+tested scripts/contrast.py (caught --success 3.30:1 FAIL -> #15803D 5.02:1, palette 14/14), scripts/token_lint.py, evals/ (10 prompts/68 assertions + 20 trigger queries). skill.yaml description rewritten imperative/pushy/boundary.
+- references/component-code-recipes.md: tokens 5 stacks, anatomy/states/code button/card/field/OTP/sheet/list/tab/toggle, flip-card sequence, anti-patterns, mobile process.
+- SKILL.md 149->193 lines: platform section, mobile flows section, scripts in verification loop, references updated. Type-floor conflict resolved (reading body 16, 14=dense secondary).
+## Gaps for Hour 3
+- Browser-extract motion frame strips (flutterdaily Lottie/drawer/theme-picker, janm flip-card, alex OTP)
+- Verify flagged-unverified platform numbers (tab bar heights, M3 type scale numbers, text field 56, elevation dp)
+- Dedupe/domain restructure of old references; TOCs
+- More accounts: paywall/permission/splash primary evidence (hour2 synthesis), fintech/health onboarding
+- Run evals baseline vs skill on 2-3 prompts
+
+## Hour 3 (06:52-07:52)
+- 8 NEW accounts (uiuxmobile 69.8k, designill4u 82.1k, uxui.heroes 39.7k, theuichamp 12.3k, mirjamol.b, jayvaishnav.design, berlat.design, fintechlabuiux); 19 screened, 19 media-understanding, 30 rules paywall/fintech/health/permission/biometric/card, 18 thumbnails (76 total). references/hour3-new-accounts-paywall-fintech-health.md. Honest: no direct paywall-teaching account found — paywall/permission/biometric/card rules marked [S] synthesis, fintech/health mostly [P] primary.
+- Platform verification vs official HIG/M3/Android: M3 type scale + switch 52x32 verified, adaptive icon safe zone CORRECTED 72->66dp, iOS 44 default/28 min control, Dynamic Type AX sizes, Reduce Motion + haptics verified. Still unverified (flagged, do not quote): iOS tab/nav height, M3 text-field 56, elevation dp, nav-bar height. Appended to hour2-platform-specs file (605 lines).
+- Dedupe: TOCs + precedence notes added to 3 old reference digests (SKILL.md wins on conflict). contrast.py 14/14, token_lint re-tested (catches off-grid/linear/duration).
+- SKILL.md: paywall/fintech/health section + platform verification update appended.
+## Gaps for Hour 4
+- Browser-extract motion frame strips (still pending: flip-card, OTP, drawer, theme-picker)
+- Run evals with-skill vs baseline on 2-3 prompts, grade assertions
+- More accounts: e-commerce checkout, social/feed, AI chat UI, maps/location
+- Component recipes: paywall, KYC stepper, card input, medication list code
+
+## Hour 4 (07:52-08:52)
+- 8 NEW accounts (appbrainy 169k, teamui_in, siren.uix, ronasit_ui, uiux.amina, uiux_kmk, shahinurstk02, uxui_faran; +uiux.subash screened); 18 media-understanding, 30 rules commerce/social/AI/maps, 18 thumbnails (94 total). references/hour4-new-accounts-commerce-social-ai-maps.md. No 429.
+- Authoritative: 12 official sources (Baymard, Apple HIG Pay/GenAI/Maps, Google Pay, WCAG 2.2, M3 motion, agentskills/Anthropic); 67 verified numeric mentions, 8 unverified flagged. references/hour4-authoritative-commerce-ai-maps-skills.md. Material start/mid/end motion sequences described from official text (fade-through 92%->100% etc).
+- Evals: with-skill 19/21 vs simulated baseline 12/21 (ids 4/6/7); only failures = focus-to-first-error + aria/autocomplete table missing -> added Forms accessibility contract to SKILL.md. contrast 14/14. references/hour4-eval-results.md
+- Recipes §14-17 paywall/KYC/card-input/medication (384 lines). SKILL.md commerce/social/AI/maps + forms contract + eval sections appended.
+## Gaps for Hour 5 (final)
+- Fresh-context independent eval run (all 10) if feasible; sharpen non-discriminating assertions
+- Motion frame strips still no CLI video surface — document honestly, use described sequences
+- Final packaging after 09:52: single-file + zip in goal files/, final report, disable cron
+- Dedupe check, skill.yaml/README polish, token_lint tap-target extension
+
+- 2026-12-21 09:02 IST user re-sent @ale.uiux (original source account, already deep-learned 104 posts). Hour 5/final: check for any new posts since first pass and fold in.
+
+## Hour 5 (08:52-09:52, final learning hour)
+- 8 NEW deep accounts (memorisely 219.8k, designmotionhq, glean_ux, pxdx.baddies, kadapps, theglidestudio, sharkylemon, byandrej.design; +5 screened); 18 media-understanding, 32 rules notifications/toasts/widgets/accessibility/data-viz/tokens/search/settings, 18 thumbnails (112 total). references/hour5-new-accounts-notifications-widgets-accessibility.md. No 429.
+- Authoritative: 35 verified fact-groups / 13 unverified flagged (iOS interruption levels, Android channels/importance/copy limits, widget/Live Activity sizing+lifetime, contrast-by-size, 200% text scaling, WCAG focus/dragging). Flagged four (iOS tab/nav height, M3 text-field 56, M3 nav-bar height, elevation dp) STILL unverified after retry — do not quote. references/hour5-authoritative-notifications-widgets-accessibility.md (658 lines).
+- Evals sharpened: 10->12 cases (added AI chat, fintech KYC), 68->82 assertions, trigger 20->26 queries; JSON validated. Fresh-context independent with/without run NOT done (inherited context cannot simulate independence) — protocol in references/hour5-eval-sharpening.md, no scores fabricated.
+- token_lint tap-target extension: flags sub-44px interactive heights (min-height always; height/h-* near interactive names, 32-char proximity window so dividers sharing a line pass). Tested bad fixture 5 violations / good fixture clean. contrast 14/14.
+- SKILL.md 235->252 lines: hour5 section appended; stale counts fixed (112 frames, references list complete, eval counts); motion frame-strip honesty note updated (no video URL in instagram-cli, verified hours 2-5; described sequences only). Root README.md added (layout/progressive disclosure/house rules). Dedupe: no missing cited screenshots, no duplicate headings, no social links in SKILL.md.
+## Gaps remaining (post-window)
+- Fresh-context independent eval run (12 cases, with vs without) + trigger-rate runs — protocol documented, needs clean contexts.
+- Motion frame strips need browser video extraction route (CLI has no video surface).
+- 13 unverified official numbers listed in hour5 authoritative file §10 with exact pages to open next.
+- Final packaging after 09:52 IST: single-file + zip in goal files/, final report, disable cron.
+
+## Final packaging (09:52 IST, window closed)
+- Rebuilt single-file markdown + full zip (112 screenshots, references, scripts, evals) into goal files/.
+- Verified: contrast.py 14/14 PASS, evals JSON valid (12 cases / 82 assertions, 26 trigger queries per hour-5 log).
+- Cron ui-ux-skill-5h-polish disabled after this run.
+- Remaining gaps unchanged: fresh-context independent eval, browser motion frame strips, 13 unverified official numbers (hour5 authoritative §10).
+
+## Post-window addition (2026-12-21 13:18 IST)
+- User-sent ride-hailing Flutter demo reel studied via media-understanding (home map/greeting → destination search → choose-ride tiers with price+ETA → live tracking driver/car/plate/actions). No thumbnail/video URL exposed by post/posts/media-understanding surfaces, so no new screenshot; anatomy reconstructed from on-screen text, motion as described sequences (honesty rule kept).
+- Added references/ride-hailing-map-flutter.md (flow states, map+sheet detents, tier radio cards, tracking hierarchy, motion schema table, Flutter state/animation/semantics patterns, anti-patterns, checklist). SKILL.md 252->261 lines with summary section + reference listed. Single-file + zip rebuilt in goal files/.
+
+## Complete-account deep read (2026-12-21 13:19 IST)
+- User: read complete @zeepalm.labs account, each reel deeply, animation + element settling. Fetched all 80 reels (1,242,144 plays, median 4,284), media-understanding for every reel, 4 parallel per-reel analyses (20 each).
+- Added references/flutter-animation-settling-complete-account.md (1,896 lines: synthesis + 80-reel appendix, [O]/[S]/ND honesty; no thumbnail/video surface, no frame strips; spring named ~4/80, durations reconstruction only).
+- SKILL.md summary section appended + reference listed. Single-file + zip rebuilt in goal files/.
+
+## Fashion size-picker addition (2026-12-21 19:00 IST)
+- User-sent before/after carousel studied via caption + media-understanding (8 slides, belted trench coat $189): stock on each size, sold out greyed+labeled, low stock orange "Only X left", selected dark ring, name+price one line, color by name + ringed swatch, heart+Add to Bag bar. No thumbnail/children URLs exposed by media-understanding, so no screenshot; [P]/[S] honesty kept.
+- Added references/fashion-variant-picker-commerce.md (state table, accessibility not-color-only, stock honesty, swatch naming, sticky CTA, redesign audit method, anti-patterns, checklist). SKILL.md summary appended + reference listed. Single-file + zip rebuilt in goal files/.
+
+- 2026-12-21 complete-account deep read (before/after redesign studio, 169k): 278 posts fetched, recent 100 + top 25 deep-read in 5 parallel passes, 81/125 narrative summaries returned, no thumbnails exposed. Added references/before-after-redesign-system-complete-account.md (1,138 lines incl. per-chunk appendix) + SKILL.md section. System: answer burial → invert don't add, four changes, state on control, demote shout to quiet row, pricing honesty, designed exit. Standing rule confirmed by user: any post/reel given → deep on it + whole account → sharpen skill.
+
+## Light/dark + background weight + settling (2026-12-21 20:18 IST)
+- User-sent skin-health post + complete @flutteryourway account (6,544 followers): 140 posts fetched, media-understanding all 140 in 4 parallel passes (5 empty excluded). Key finding: caption claimed light-vs-dark, image was AI-vs-human split with uncontrolled data (person/month/metric changed, score fixed 78%) — comparison-validity rule added.
+- Added references/light-dark-background-settling-complete-account.md (420 lines incl. 140-post appendix): token-swap table light↔dark, health viz (ring/calendar/pollen), visual-weight budget (background ~10% attention vs text ~45%), background/text/other rules + blur test, element setting layer stack + vertical order + entrance stagger + fixed-vs-swap, Flutter ThemeExtension code. New token pairs contrast-verified AA (muted/warn/accent both themes), palette 14/14.
+- SKILL.md summary appended. Single-file + zip rebuilt in goal files/.
