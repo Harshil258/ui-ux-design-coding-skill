@@ -99,3 +99,7 @@
 - Added references/daily-2026-12-22-adaptive-headless-microinteractions.md + SKILL.md summary/reference entry. Evals 12→14 cases, 82→96 assertions (adaptive list-detail/API36, headless sheet + muted-contrast). contrast.py palette 14/14.
 - Drift fix: 19 detail reference files existed locally but were never in a sync-record push (last sync e24c841, 32 files vs 51 local text files); today's snapshot pushes ALL text files (screenshots binary excluded) so repo matches local.
 - token_lint radius set updated to verified M3 ten-step scale {0,4,8,12,16,20,28,32,48,999}; bad fixture 6 violations, good fixture + SKILL.md clean.
+
+## App redesign / super-app complete account (2026-12-23)
+- User-sent super-app redesign carousel + whole account: 137 posts fetched (97 video/22 carousel/18 image), media-understanding all, 3 parallel digests. Design subset 44 redesign captions, ~19-25 case studies (video+carousel duplicates counted once), concept redesigns no metrics/frames.
+- Added references/app-redesign-superapp-complete-account.md (595 lines): competition budget/worker element, super-app Home IA (favourites/balance strip/catalogue grid/recents/promo last), map-first rides, food discovery order, hero budget/background-vs-text, settling stack, tab surgery. SKILL.md summary appended. Packages rebuilt, pushed GitHub.
