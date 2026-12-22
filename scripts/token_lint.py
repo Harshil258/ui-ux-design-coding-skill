@@ -8,7 +8,8 @@ Rules (from SKILL.md tokens; keep in sync if tokens change):
     spacing   margin/padding/gap/inset values on the 8pt grid:
               0, 8, 16, 24, 32, 40, 48, 56, 64 ... (multiples of 8px).
               --allow-half also permits the 4px half-step (4, 12, 20, ...).
-    radius    border-radius in {0, 8, 12, 16, 20, 999}px (999 = pill; 50% ok).
+    radius    border-radius in M3 ten-step set {0, 4, 8, 12, 16, 20, 28, 32, 48, 999}px
+              (999 = pill/full; 50% ok). Large/full banned on dense cards per SKILL.md.
     duration  transition/animation durations in {120, 150, 200, 250, 300}ms
               (120 press, 150 fast, 200 default/toggle, 250 page, 300 slow;
               1200ms skeleton shimmer loop is the one long exception).
@@ -45,7 +46,7 @@ import re
 import sys
 from pathlib import Path
 
-RADIUS_OK = {0, 8, 12, 16, 20, 999}
+RADIUS_OK = {0, 4, 8, 12, 16, 20, 28, 32, 48, 999}  # M3 ten-step shape scale + pill
 DURATION_OK = {120, 150, 200, 250, 300, 1200}  # 1200 = skeleton shimmer only
 TAILWIND_RADIUS = {  # class suffix -> px
     "none": 0, "sm": 2, "": 4, "md": 6, "lg": 8, "xl": 12,
@@ -150,7 +151,7 @@ def check_radius(value, where, lineno, out):
     if value not in RADIUS_OK:
         out.append(Violation(
             lineno, "radius", where,
-            f"{value:g}px not in radius set 0/8/12/16/20/999(pill); "
+            f"{value:g}px not in M3 radius set 0/4/8/12/16/20/28/32/48/999(pill); "
             f"nearest {nearest(value, RADIUS_OK)}px"))
 
 
@@ -240,7 +241,7 @@ def lint(text, allow_half=False):
                 name = f"rounded-{suffix}" if suffix else "rounded"
                 violations.append(Violation(
                     lineno, "radius", f"{name} ({px}px)",
-                    "not in radius set 0/8/12/16/20/999; use rounded-lg (8), "
+                    "not in M3 radius set 0/4/8/12/16/20/28/32/48/999; use rounded-lg (8), "
                     "rounded-xl (12), rounded-2xl (16) or rounded-full (pill)"))
         for num in TW_DURATION.findall(line):
             check_duration(float(num), f"duration-{num}", lineno, violations)

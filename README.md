@@ -21,6 +21,7 @@ review rubric, and tested checker scripts.
 | `references/hour4-authoritative-*.md`, `hour5-authoritative-*.md` | Official-source verification (Baymard, HIG, Material, WCAG) | Quoting official numbers |
 | `screenshots/` | Reference frames cited by filename as proof | Visual evidence |
 | `scripts/contrast.py` | WCAG contrast checker (`--pairs` audits the palette) | Any color/token change |
+| `references/daily-2026-12-22-adaptive-headless-microinteractions.md` | Daily 2026-12-22: adaptive window classes, canonical layouts, predictive back, M3 Expressive, headless detents, shadcn roles/contrast traps, micro-interactions | Adaptive/headless/custom-sheet work |
 | `references/jetpack-compose-flutter-pro.md` | Compose+Flutter pro implementation: tokens, modifiers, M3 components, animation/settling, semantics | Android/Flutter code work |
 | `scripts/build_package.py` | Rebuilds single-file + zip in goal files/ deterministically | After any skill edit |
 | `scripts/token_lint.py` | Lints CSS/TSX/JSX: 8pt spacing, radius set, duration set, linear easing, sub-44px interactive heights | Before shipping UI code |

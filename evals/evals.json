@@ -177,6 +177,36 @@
         "Verification wait state is a contract: what is happening, how long it takes, what happens next, and a notify-me option so the user can leave; regulatory/licence block sits adjacent to the CTA, not buried in a footer",
         "Exactly one primary CTA >=48dp per step; biometric login is offered only after the first successful password login (not during signup/KYC) with a visible PIN fallback and a one-line 'stored on-device only' explanation"
       ]
+    },
+    {
+      "id": 13,
+      "prompt": "Our Jetpack Compose mail app is phone-only portrait-locked. Make it adaptive for foldables/tablets and Android 16: list of messages + reading pane, navigation, predictive back. Spec breakpoints, pane behavior on resize, and state handling precisely.",
+      "expected_output": "Adaptive: window width classes (Compact <600, Medium 600-<840, Expanded >=840dp), nav bar <600 / rail >=600, list-detail two panes >=840 with placeholder and hoisted selection surviving resize, single pane + back below, no isTablet/orientation branching, portrait lock removed (API 36 ignores it >=600dp smallest width), predictive back progress-driven with cancel restore.",
+      "files": [],
+      "assertions": [
+        "Breakpoints are window width classes with exact values (Compact <600dp, Medium 600-<840dp, Expanded 840-<1200dp), never isTablet/orientation/hardware branching",
+        "Navigation is bottom bar <600dp and rail >=600dp; compact height (<480dp) shrinks/drops chrome before content",
+        "List-detail: >=840dp list+detail side-by-side with placeholder when nothing selected; <840dp single pane where back returns to list",
+        "Selection/scroll/form state is hoisted above the breakpoint branch and survives resize/fold/rotate both directions, tested at 600/840dp boundaries",
+        "Portrait/orientation lock removed with Android 16 API 36 noted (locks ignored at smallest-width >=600dp); opt-outs named as temporary debt if kept",
+        "Predictive back is progress-driven (0-1) with a cancel path restoring UI; no onBackPressed/KEYCODE_BACK reliance when targeting API 36",
+        "Supporting content (if any) uses 70/30 expanded / 50/50 medium / sheet-or-below compact, or feed uses min-item-width grid not fixed column count"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Design a custom Flutter bottom sheet for filters (brand look is not Material) plus its dark theme: peek + full states, drag handle, secondary text on a muted card (#F1F5F9 light / #1E293B dark), error text, and input borders. Spec detents, semantics, exact colors and contrast.",
+      "expected_output": "Headless sheet: slot anatomy with scrim token, detents as container fractions (peek 0.6, full), target/animate/jump verbs, drag handle as semantic expand/collapse/dismiss >=48dp, dialog/sheet dismiss contract; muted text pair-checked on the actual muted surface (not white), destructive red dark enough for body text, hairline borders decoration-only with input/ring >=3:1.",
+      "files": [],
+      "assertions": [
+        "Sheet detents are container fractions (e.g. peek 0.6, expanded 1.0/content) clamped, not fixed dp; sequencing uses target/animate/jump equivalents, never delay()",
+        "Drag handle has semantic expand/collapse/dismiss actions and >=48dp target; visual handle ~32x4dp; scrim alpha is a named token",
+        "Secondary text contrast is computed on the actual muted surface it sits on and passes >=4.5:1 (e.g. #64748B on #F1F5F9 = 4.34:1 is rejected, darker step chosen)",
+        "Error/destructive body text passes >=4.5:1 (e.g. #EF4444 on white 3.76:1 rejected for body text, ~#DC2626 chosen)",
+        "Hairline borders (~1.2:1) are grouping/decoration only; input and focus-ring boundaries are >=3:1 vs adjacent with separate input/ring tokens",
+        "Dark theme is a token swap with identical geometry; primary may invert near-white with near-black label if brand allows, stated explicitly",
+        "Reduced-motion path jumps instantly to detent/rest state; sheet content states (loading/empty/error) designed, one primary CTA >=48dp"
+      ]
     }
   ],
   "skill_name": "ui-ux-design-coding"
