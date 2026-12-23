@@ -47,7 +47,7 @@ React Native: same numbers as dp; `Pressable` with scale .96 on press; safe-area
 5. **Nested radius** — outer radius = inner radius + padding between them.
 6. **One primary action** — if every button shouts, nobody knows where to click. One filled accent button per view; secondary = outline/ghost; destructive = red, clearly separated.
 7. **Tap targets** — 48px tall buttons, ≥8px apart; minimum 44pt anywhere.
-8. **60-30-10 color** — 60% neutral background, 30% secondary/surface, 10% accent. Accent is for action and selection only.
+8. **60-30-10 color** — 60% ground (warm cream or near-black, never pure white/black), 30% anchor/structure (opposite value, text-safe ≥7:1), 10% ONE accent (≤5% in dense app UI) on focal/CTA only. Two colors do 90%, accent 10% creates desire. Accent modes: complementary=warm bold/energy, saturated same-family=luxury, hot hue on achromatic=rescue. Full 21-palette catalog + contrast proof: `references/color-combinations-complete-catalog.md`.
 9. **Quiet secondary layer** — labels, headers, metadata in muted grey, smaller; content carries contrast. Table headers quiet, not bold-black.
 10. **No pure colors** — no pure #000 background, no pure saturated chart colors in dark mode (soften: #FF1744→#FB7185, #00E676→#5EEAD4; grid lines ~7% white).
 11. **Soft depth** — 1px subtle border + soft tinted shadow; expensive look = restraint, not heavy shadows.
@@ -137,6 +137,7 @@ Full process + proven examples + decision record: `references/designer-thought-p
 - `references/daily-2026-12-23-optical-spacing-expressive-chrome.md` — optical spacing, curation correction, expressive chrome, verified elevation/nav values (added 2026-12-23)
 - `references/app-redesign-superapp-complete-account.md` — super-app home/map/food + 19-app redesign system, competition budget, demote-before-add (added 2026-12-23)
 - `references/designer-thought-process.md` — requirement-first thought process, user-thought model, competition budget, settling order, 8 proven examples, watch+listen learning loop, decision record, decision checklist + self-review scoring /20 (added 2026-12-23)
+- `references/color-combinations-complete-catalog.md` — complete-account watch+listen (71 posts, 70 reels watched+listened): 21 palettes frame-verified hex + computed contrast, 60/30/10 three-jobs system, complementary/tonal/achromatic-rescue accent modes, brand-color psychology, category defaults, token sets (added 2026-12-23)
 - `references/designer-mindset-requirements-user-thought.md` — watched/listened evidence across all learned accounts (~1,640 watched, ~270 transcripts): coverage table, 12 evidence-counted patterns, caption-era errors killed, daily watch+listen rule (added 2026-12-23)
 - `screenshots/` — 112 reference frames (spacing, cards, dark mode, buttons, navigation, tables, charts, loading, notifications, pagination, OTP, icons, theme picker, drawer, empty states, paywall/fintech/health, commerce/social/AI/maps, widgets/toasts/tokens)
 
