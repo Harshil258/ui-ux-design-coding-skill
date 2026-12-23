@@ -207,6 +207,22 @@
         "Dark theme is a token swap with identical geometry; primary may invert near-white with near-black label if brand allows, stated explicitly",
         "Reduced-motion path jumps instantly to detent/rest state; sheet content states (loading/empty/error) designed, one primary CTA >=48dp"
       ]
+    },
+    {
+      "id": 15,
+      "prompt": "Build a mobile AI chat screen (Jetpack Compose and Flutter versions): system answers bare text, user messages in filled bubbles, bottom navigation, a Day/Week/Month range selector, a search field, and delete-with-undo for a conversation. Follow the UI/UX skill.",
+      "expected_output": "Optical spacing (bare 24, bubble 16+16), short nav bar 64dp labelled, connected toggle group (Compose) / SegmentedButton (Flutter), state-based search field, persistent action snackbar with explicit close, one primary action, AA contrast stated.",
+      "files": [],
+      "assertions": [
+        "Optical spacing: system/bare text 24dp from left edge; user bubble 16dp from right edge with 16dp inner padding (32dp to text); margins deliberately asymmetric with reason stated, not equal container margins",
+        "Navigation is short/flexible bar 64dp (not 80dp baseline), 3-5 labelled destinations, active filled icon + indicator, label visible at 2x text scaling (bar grows, no truncation)",
+        "Range selector: Compose connected ToggleButton group with Role.RadioButton single-select semantics and connected shapes (or Flutter SegmentedButton 2-5 segments); never wraps; selected state not color-only",
+        "Search field uses state-based API (TextFieldState/SearchBarState hoisted, not deprecated value+onValueChange) or Flutter SearchAnchor.bar / owned TextEditingController disposed correctly; search bar 56dp where contained style used",
+        "Delete undo: action snackbar persists until acted on/dismissed with explicit close affordance, not auto-dismissing toast; drag/swipe if present has a tap alternative",
+        "Elevation values from verified scale 0/1/3/6/8/12dp only; scrim 32% if a sheet/dialog is shown; no unverified M3 text-field 56dp token claimed as official",
+        "Exactly one primary action per viewport, targets >=48dp, spacing on 8pt scale, contrast ratios >=4.5:1 stated for text pairs actually stacked",
+        "Smallest-width-first check stated (360dp compact + 200% text) and card/bubble survives 3-line longest text without clipping"
+      ]
     }
   ],
   "skill_name": "ui-ux-design-coding"

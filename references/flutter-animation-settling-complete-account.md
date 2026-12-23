@@ -70,3 +70,11 @@ Per-reel extraction for all 80 reels (domain, flow, choreography, settling, comp
 - `references/flutter-animation-settling-reels-20-39.md` — reels #20–#39 (9,569→4,330 plays): four labelled kits (#28 innur, #29 Nouriva, #36 GlowLens, #39 Keyward) — the named spring/elastic/rubber-band evidence.
 - `references/flutter-animation-settling-reels-40-59.md` — reels #40–#59 (4,238→2,817 plays): CareCircle kit (#41), gift-box reveal (#47), icon-pack zero-reflow reskin (#53), mood kit scrub/spring picker (#59).
 - `references/flutter-animation-settling-reels-60-79.md` — reels #60–#79 (2,661→234 plays): return-trip cases (#61/#67/#69), Compass and Aira labelled kits (#70/#77), scroll-scrub story (#63), bubbles (#78).
+
+## Watched-evidence correction (2026-12-23)
+82 reels listed, 80 watched frame-by-frame, 0 narration (music/silent).
+Payoff grammar is two: in-place morph AND brand-colour flood. Sheets
+are default, direct manipulation common, hero/shared-element frequent.
+Kit reels are camera zoom, not app motion. ~45 unique designs; caption
+mismatches confirmed. Settling order hero→headline→proof→CTA pinned.
+See designer-mindset-requirements-user-thought.md §2.1–2.3.

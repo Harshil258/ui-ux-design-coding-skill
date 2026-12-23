@@ -414,3 +414,10 @@ One-off material is mostly the 8-pattern catalogs (navigation, scroll, transitio
 - Figma — design system, prototypes, dashboards/tables, card/button specs.
 - Claude, v0, Lovable — AI app builders to prompt with the motion/table/detail rules above.
 - CSS — implement motion rules (ease-out, stagger, press scale, durations) in code.
+
+## Watched-evidence correction (2026-12-23)
+304 catalogue reels watched, 108 transcripts heard. Catalogues teach
+taxonomy (name+use case), patterns never shown full-size. Pop-up
+0.3–0.6s is caption-only; spoken specs: tab fade 200ms, shared
+element 450ms, sheet 92%, stagger ~40ms, press 0.96. 60-30-10 is job
+allocation not measured area. See designer-mindset reference §2.7/2.9.

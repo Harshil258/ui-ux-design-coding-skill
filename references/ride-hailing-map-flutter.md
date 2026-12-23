@@ -113,3 +113,10 @@ Rules: every transition keeps the map continuous (camera animates, never cuts); 
 5. Tracking: ETA hero, driver + rating, car + plate chip ≥16, status sentence, call/message/share equal, cancel quiet-red separated with fee consequence.
 6. Motion schema complete per §7; map continuous; reduced-motion honored.
 7. Flutter: map layer isolated from sheet rebuilds; semantics on tiers/ETA; 200% text + low-end device tested.
+
+## Watched-evidence correction (2026-12-23)
+Source frames: ETA is a small map chip, not hero; no destination
+search screen or sheet detents shown; home map illustrated; Confirm
+morphs to check before map. ETA-hero/detents above are [S]
+improvements, not [O] observation. Keep saved places, usual ride,
+tier cards, driver identity/status trio (route+ETA+human).

@@ -287,3 +287,11 @@ LayoutBuilder(builder: (context, c) => c.maxWidth >= 840
 // expressive default spatial ≈ Curve(0.38, 1.21, 0.22, 1.00), 500ms,
 // non-interruptible only; gesture motion -> SpringSimulation.
 ```
+
+## Watched-evidence correction (2026-12-23)
+All 83 reels of the three accounts watched. Liquid gooey merge, bubble
+easing curve, neon species, swipe fill-ramp: NOT in frames (caption
+language). Like = fill+burst→overshoot→settle, counter increments at
+burst, no shrink. Pill labels clip mid-transition (fade after width).
+Token values 28→12dp/22sp/red→teal confirmed in frames. See
+designer-mindset-requirements-user-thought.md §2.10/§3.

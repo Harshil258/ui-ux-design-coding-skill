@@ -149,3 +149,11 @@ const darkTokens = AppTokens(bg: Color(0xFF0E1116), surface: Color(0xFF171C24),
 
 - `~/workspace/custom-skills/ui-ux-design-coding/references/light-dark-background-settling-posts-00-69-detail.md` — per-post deep read for posts 0–69 (chunks 1–2: method, all 70 entries, chunk synthesis counts). Open with `muse.read` when you need the evidence behind a rule above, a specific post pattern, or chunk-level counts.
 - `~/workspace/custom-skills/ui-ux-design-coding/references/light-dark-background-settling-posts-70-139-detail.md` — per-post deep read for posts 70–139 (chunks 3–4: method, all 70 entries including the 5 empty posts 73–77, chunk synthesis counts). Open with `muse.read` for the same reasons.
+
+## Watched-evidence correction (2026-12-23)
+144 posts, 136 downloaded+read visually. Three backgrounds
+(presentation/app/photo) must be budgeted separately; blur lands on
+headline/photo/CTA. Theme follows mode not domain; hybrid norm;
+token-swap rarely demonstrated. Empty/error states exist; OST 24/29
+videos; totals ignoring toppings/qty and ~19 uncontrolled
+before/afters found in frames. See designer-mindset reference §2.2.

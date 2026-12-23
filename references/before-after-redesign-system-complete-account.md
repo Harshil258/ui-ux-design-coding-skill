@@ -89,3 +89,12 @@ Lorem ipsum in mockups, realistic account numbers/addresses, A/B comparisons con
 - `references/before-after-redesign-cases-recent-1.md` — exact per-post extractions for the newest 50 posts (2026-12-09 to 2026-12-21): 15 redesigns, 2 showcases, 7 A/B polls, onboarding video, then 6 redesigns (paywall, cinema, meeting, train, checkout, shoe fit), restaurant/passkey A/Bs, Trustpilot post, empty-record counts and corpus denominators. Open with `muse.read` when you need a concrete before/after, exact copy/values, or an A/B option pair.
 - `references/before-after-redesign-cases-recent-2.md` — exact per-post extractions for the next 50 posts (2026-12-03 to 2026-12-08): streaming, flight delay, coffee usual, podcast/habit A/Bs, then split expenses, phone data, add-task, grocery unit price, delivery tracking, subscription cancel, bill pay, hotel total, sneaker drop, 4 A/Bs, FORGE walkthrough, empty-record tables and engagement caveats. Open with `muse.read` for those cases or their denominators.
 - `references/before-after-redesign-top-posts.md` — the 25 top-liked older posts in full: intent counts/medians, top-5 mechanisms, domains, flaws/fixes (dark mode, sofa, pill reminder, cleaner UI, accent, social login, navigation), motion/Figma techniques, A-or-B mechanics, memes vs teachable, and the three-layer content system. Open with `muse.read` for exact values, performance evidence, or content strategy.
+
+## Watched-evidence correction (2026-12-23)
+Account is 3,523 posts; redesign system = exactly 100 carousels
+(2026-10-25→12-22), this file studied 33. Reels (200 own) are
+showcase/meme/tutorial, only 1 speech redesign explainer. Downloads
+login-walled 2026-12-23 (0/200 watched; transcripts 26/200, OST
+163/200) — px-burial claims unverifiable until slides visually read.
+Headline = felt friction in user's words ("hides" only 36/100).
+See designer-mindset-requirements-user-thought.md §0/§3.
