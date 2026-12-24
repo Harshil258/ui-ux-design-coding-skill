@@ -188,6 +188,20 @@ Retrieve the closest analogue before designing; adapt, don't copy.
    cell; saturation in chrome taxes every glance. Hierarchy funded
    by removal, not addition. [O]
 
+11. **Hierarchy by job + AI trust (utility home / agent).**
+    Requirement: 15 equal icons, user in a hurry; agent acting while
+    user absent. Thought: "book now / is it on time" and "do I still
+    feel in control?" Decision: rank by frequency×urgency — #1 job
+    biggest + only accent with constraint in its label, status answers
+    on cards before the tap, destructive label carries fear-answer,
+    tail demoted monochrome; CTA label morphs with selection
+    ("Pick a time" → "Choose seats for 10:40 PM"). For agents:
+    permission tiers by irreversibility + visible activity + undo
+    ship before capability; invisible cost (tokens/credits) becomes
+    a visible number beside its verb. Why: completeness is not
+    hierarchy, and trust is a control surface, not a feature list.
+    Full catalog: `ai-first-product-design-complete-account.md`. [O]
+
 ## 3. Learning loop — how experience compounds
 
 New evidence enters this skill only by **watching and listening**, never

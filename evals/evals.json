@@ -239,6 +239,21 @@
     "Loading indicator matched to wait type (shape-morphing/contained or determinate bar with status text), final layout width reserved, no reflow",
     "Contrast ratios >=4.5:1 stated for pairs actually stacked, before/after proof format; targets >=48dp, one primary action per viewport"
    ]
+  },
+  {
+   "id": 17,
+   "prompt": "Redesign a utility app home (15 equal service icons: book, PNR status, live tracking, cancel, offers...) plus an AI agent settings screen where the agent can act autonomously and spends credits. Jetpack Compose and Flutter. Follow the UI/UX skill.",
+   "expected_output": "Job-ranked hierarchy, answer-on-card, CTA morph, permission tiers + activity + undo, visible credit cost beside verb.",
+   "files": [],
+   "assertions": [
+    "Home ranked by frequency x urgency: #1 job biggest card + only saturated accent, constraint inside its label; long tail demoted to monochrome grid",
+    "Status answers on cards before tap (live state, upcoming count); destructive label carries fear-answer (see refund first)",
+    "CTA disabled state names missing choice and morphs in place to verb+chosen object on selection; never silent grey Continue",
+    "Agent trust: permission tiers by irreversibility (do-alone vs ask-first), visible activity history, undo on autonomous actions, verification state on output",
+    "Credit/token cost visible before commitment beside consuming action, remaining + reset shown, units translated for non-technical users",
+    "Uncertainty/stance designed states present; no withholding (answer on surface, not behind help/caption)",
+    "Targets >=48dp, contrast AA on stacked pairs, settling order mirrors priority, reduced-motion respected"
+   ]
   }
  ],
  "skill_name": "ui-ux-design-coding"
