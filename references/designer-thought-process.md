@@ -178,6 +178,16 @@ Retrieve the closest analogue before designing; adapt, don't copy.
    the container; equal container margins make bubble text cramped.
    Asymmetry with a reason beats symmetry by habit. [O]
 
+10. **Surface cost + colour removal (dense grid).** Requirement:
+   compare many items fast on a calm screen. Thought: "why does
+   everything shout equally?" Decision: drop per-cell card surfaces
+   (padding becomes inter-card whitespace, surface returns only as
+   pressed/hover state) and remove colour in order — chrome, chips,
+   ground, card backgrounds, summary block — leaving accent only on
+   the primary action/number. Why: container cost multiplies per
+   cell; saturation in chrome taxes every glance. Hierarchy funded
+   by removal, not addition. [O]
+
 ## 3. Learning loop — how experience compounds
 
 New evidence enters this skill only by **watching and listening**, never
