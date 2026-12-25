@@ -98,3 +98,45 @@ login-walled 2026-12-23 (0/200 watched; transcripts 26/200, OST
 163/200) — px-burial claims unverifiable until slides visually read.
 Headline = felt friction in user's words ("hides" only 36/100).
 See designer-mindset-requirements-user-thought.md §0/§3.
+
+## Frame-verified update (2026-12-25) — all 100 redesign covers watched
+User re-shared one redesign carousel; whole account re-checked. No new
+posts since 2026-12-22. Video download still login-walled (empty media
+response, not bypassed): reels watched 0/200, transcripts 26/200 from
+prior pass. BUT carousel cover thumbnails are fetchable: **100/100
+redesign carousel slide-01 Before/After frames downloaded and read
+visually** (10 parallel shards, 0 failures). Slides 02-08 not
+retrieved — four-changes detail remains caption inventory cross-checked
+against covers; caption/frame mismatches exist (trust frame). Proof
+frames: `screenshots/redesign100-medication-due-first.jpg`,
+`screenshots/redesign100-bank-merchant-first.jpg`.
+
+Frame-confirmed at full scale [W]:
+- **Equal-weight Before, one-hero After (100/100):** Before = every
+  fact same tile/chip/caps weight, promo/chart/banner outranking the
+  answer; After = exactly one hero (due dose, balance, ETA, amount,
+  resume point) first/biggest, rest hairline rows value-right.
+- **Colour rationing is the core move:** rainbow-per-category →
+  one hue with one meaning (selected / live / money-back / due);
+  accent confined to hero + selected state + primary CTA. Seat map
+  7 colours → 3 states; AI cards 8 colours → 0; notes 12 coloured
+  stickies → white ground + pinned tiles.
+- **Chrome deletion:** tab bar 5→4 or removed/floated on task
+  screens, header icons cut, greeting/avatar/settings demoted;
+  sticky decision bar repeats the commitment (total+date, verb+
+  object: "Take", "Book 10:30 AM · $50", "Send $150").
+- **State drawn as the object:** medicine drawn as it looks (white
+  oblong, yellow softgel), week of adherence rings (missed day
+  visible) replacing 92% gradient chart, day totals grouping bank
+  rows, merchant name+logo leading, processor code deleted,
+  refund as green +$89.00 not "89.00 CR".
+- **Quiet row, never banner:** refill/low-stock/offers = one calm
+  row with action at right; caps shout removed ~9/10; sentence case.
+- **Off-edge peek** as scroll affordance (chips/cards cut at edge);
+  text off photography, under it; codes (QR/plate/platform) on
+  protected black-on-white / high-contrast tile, largest legible.
+- No new features in any After: deletion + re-weighting only.
+  Still absent 0/100: loading/empty/error states, motion specs,
+  accessibility numbers, user-test metrics — do not inherit gaps.
+- px burial claims: frames confirm small-grey burial visually;
+  exact px (8-13px) remain caption-stated, not pixel-measured.

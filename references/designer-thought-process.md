@@ -202,6 +202,26 @@ Retrieve the closest analogue before designing; adapt, don't copy.
     hierarchy, and trust is a control surface, not a feature list.
     Full catalog: `ai-first-product-design-complete-account.md`. [O]
 
+12. **Due-first, not list-first (medication / any time queue).**
+    Requirement: user must take the dose due now, not browse six
+    equal pills. Thought: "which one, right now, did I already take
+    the earlier one?" Decision: taken dose = one quiet line above;
+    due-now items grouped in one card with Skip/Take pair; week
+    rings replace % chart so the missed day shows itself; rest of
+    day by time with object drawn as it looks; refill = quiet row.
+    Why: a list sorted by inventory answers the database; a queue
+    sorted by due-time answers the person. Frame-verified across
+    100 before/after covers. [W]
+
+13. **One action, one affordance (product card).** Requirement: tap
+    card to open product. Thought: "the card is the button — why is
+    there another button saying the same thing?" Decision: whole-card
+    link, inner CTA removed, pressed state + a11y label carry the
+    affordance, price/rating stay as trust anchors; nested corners
+    concentric (outer = inner + padding). Why: a second affordance
+    for the same verb spends competition budget and teaches users the
+    card itself might not be tappable. [W]
+
 ## 3. Learning loop — how experience compounds
 
 New evidence enters this skill only by **watching and listening**, never

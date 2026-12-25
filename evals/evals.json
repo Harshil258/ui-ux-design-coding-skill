@@ -254,6 +254,33 @@
     "Uncertainty/stance designed states present; no withholding (answer on surface, not behind help/caption)",
     "Targets >=48dp, contrast AA on stacked pairs, settling order mirrors priority, reduced-motion respected"
    ]
+  },
+  {
+   "id": 18,
+   "prompt": "Redesign a medication reminder home: six equal pill tiles with PENDING chips, a 92% adherence gradient chart, and a yellow LOW STOCK banner. Follow the UI/UX skill.",
+   "expected_output": "Due-first queue, week rings, quiet refill row, one accent meaning.",
+   "files": [],
+   "assertions": [
+    "Taken dose is one quiet line; due-now doses grouped in one card with Skip/Take pair, first and biggest",
+    "Adherence shown as week rings with missed day visible plus doses-taken count, not a lone % chart",
+    "Later doses listed by time, medicine drawn/named recognisably, state not colour-only",
+    "Refill/low-stock is one quiet row with Refill action, no caps banner; sentence case throughout",
+    "One accent hue with one meaning; chrome/tab bar demoted; targets >=48dp, contrast AA, loading/empty/error states designed"
+   ]
+  },
+  {
+   "id": 19,
+   "prompt": "Build a Flutter product card grid with tappable cards, a numeric weight picker, and expressive Material buttons. Follow the UI/UX skill.",
+   "expected_output": "Whole-card link without redundant CTA, concentric radius, scroll/ghost picker with input alternative, StyleVariant opt-in, Springs tokens.",
+   "files": [],
+   "assertions": [
+    "Whole card is the link: no redundant inner CTA button; pressed state + accessibility label present; price/rating anchors kept",
+    "Nested radius concentric: outer = inner + padding, never equal nested radius",
+    "Numeric picker keeps a tap/type input alternative, never drag/scroll-only",
+    "Expressive buttons opted in via theme StyleVariant, not assumed by default or hacked per-widget",
+    "Motion uses material_ui Springs tokens, no hand-ported SpringDescription constants; scrim is ColorScheme.scrim 32%, not black54",
+    "One accent hue with at most three jobs; targets >=48dp, contrast AA, loading/empty/error states designed"
+   ]
   }
  ],
  "skill_name": "ui-ux-design-coding"
