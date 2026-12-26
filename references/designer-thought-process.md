@@ -222,6 +222,15 @@ Retrieve the closest analogue before designing; adapt, don't copy.
     for the same verb spends competition budget and teaches users the
     card itself might not be tappable. [W]
 
+14. **Ambient proves non-attention (always-on / idle surface).**
+    Requirement: glanceable fact with zero false alarm. Thought:
+    "is something happening, or is it just on?" Decision: ambient is
+    a different design — dead-black ground, outline type, one fact —
+    never the active screen dimmed. Why: dimmed-identical reads as
+    an event; the interruption ladder escalates badge→modal, ambient
+    must de-escalate below badge. Same logic as heads-up: peek is
+    earned, drawer is default. [W+L/V]
+
 ## 3. Learning loop — how experience compounds
 
 New evidence enters this skill only by **watching and listening**, never

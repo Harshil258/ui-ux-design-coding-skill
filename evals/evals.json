@@ -281,6 +281,19 @@
     "Motion uses material_ui Springs tokens, no hand-ported SpringDescription constants; scrim is ColorScheme.scrim 32%, not black54",
     "One accent hue with at most three jobs; targets >=48dp, contrast AA, loading/empty/error states designed"
    ]
+  },
+  {
+   "id": 20,
+   "prompt": "Build a Compose always-on clock widget plus a notification settings screen with toggles and a delete-account row. Follow the UI/UX skill.",
+   "expected_output": "Ambient design distinct from active, heads-up earned per urgency channel, label/trait split, destructive label names target.",
+   "files": [],
+   "assertions": [
+    "Ambient/idle state is a distinct design (near-black ground, outline type, one glanceable fact), not the active screen dimmed with alpha",
+    "Notifications designed drawer-first; heads-up only for time-critical via high-importance channel, one channel per urgency class, no auto-dismiss seconds quoted",
+    "Accessibility labels contain no control type/state words; role/state carried by semantics traits (role/stateDescription), labels out-of-context-safe",
+    "Destructive row label names its target; dialog primary follows platform convention (dismiss then confirm, trailing)",
+    "Dark/light via alias token value sets with identical names, never dark as a component variant axis; targets >=48dp, contrast AA, states designed"
+   ]
   }
  ],
  "skill_name": "ui-ux-design-coding"
