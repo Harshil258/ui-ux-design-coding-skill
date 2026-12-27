@@ -231,6 +231,17 @@ Retrieve the closest analogue before designing; adapt, don't copy.
     must de-escalate below badge. Same logic as heads-up: peek is
     earned, drawer is default. [W+L/V]
 
+15. **Hero number answers, stage sells (fitness / score home).**
+    Requirement: returning user must know today's session, its cost
+    in minutes, and start in <3s. Thought: "am I on track, what is
+    it, how long?" Decision: date strip (done/today/future three
+    treatments) → hero card with duration numeral 4-8x label size,
+    verdict/meta line, Start verb inside the hero → state-on-row
+    list. Background mood field carries emotion, card carries proof;
+    one accent family, status colour one meaning. Why: numbers rank
+    faster than sentences; demoted fees/ranges are portfolio grammar,
+    in product the demoted decision is the harm. [W]
+
 ## 3. Learning loop — how experience compounds
 
 New evidence enters this skill only by **watching and listening**, never
@@ -327,3 +338,13 @@ what frames/voice/docs show; no caption claims as proof).
 Any 0 on 1–5 blocks output regardless of total. Record score in the
 decision record; a repeated low dimension becomes the next learning
 target — that is how past experience sharpens the next UI.
+
+16. **One bleed, proof on the artefact (product hero).**
+    Requirement: product must feel premium and its price defended.
+    Thought: "is it worth it, what exactly do I get?" Decision:
+    one non-informative bleed (product breaks card edge), spec
+    callouts with leader lines on the object, rating pill on the
+    photo edge, itemised bundle price under the CTA; saturation
+    spent here, withdrawn on the working screen. Why: proof
+    detached in a trust section is read after the decision, if
+    ever; proof on the artefact is read during it. [W]
