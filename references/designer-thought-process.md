@@ -348,3 +348,15 @@ target — that is how past experience sharpens the next UI.
     spent here, withdrawn on the working screen. Why: proof
     detached in a trust section is read after the decision, if
     ever; proof on the artefact is read during it. [W]
+
+17. **The limit is part of the state (quantity boundary).**
+    Requirement: stock-limited stepper must never let the user select
+    more than can be fulfilled. Thought: "the + still works, so 11
+    must be available" — every reachable value is a promise; a later
+    correction feels like the app took something away. Decision: one
+    state holder with the boundary inside it; value clamps at the
+    limit, + stops with the reason named, validity is one Boolean —
+    state → decision → outcome, not a screen per state. Why:
+    impossible states unrepresentable means no screen can promise
+    what the product cannot do; the limit speaks at the moment of
+    intent, not at checkout. [W+L]
