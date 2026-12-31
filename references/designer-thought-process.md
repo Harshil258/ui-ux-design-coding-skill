@@ -360,3 +360,39 @@ target — that is how past experience sharpens the next UI.
     impossible states unrepresentable means no screen can promise
     what the product cannot do; the limit speaks at the moment of
     intent, not at checkout. [W+L]
+
+18. **Polish is not proof (review gate).**
+    Requirement: a finished-looking screen must be judged on whether
+    users complete the task, not how premium it screenshots. Thought:
+    reviewer "it looks polished, so it must be easy"; actual user hits
+    the unpolished path (error, empty, offline, long content) nobody
+    reviewed because the happy path looked done. Decision: two separate
+    gates — visual score and observed task success (first tap,
+    completion, error recovery); review ugly states deliberately;
+    screenshot approval alone never ships. Why: aesthetic quality
+    actively masks usability failure; the mask lifts in real use, where
+    fixing costs most. Verify like the user: primary task + one failure
+    path at 200% text; if either fails, polish is irrelevant. [W+L]
+
+19. **The ending is the product (post-payment success).**
+    Requirement: after paying, the next screen must remove doubt and
+    start the value, not just confirm a transaction. Thought: "did it
+    work, what did I get, when am I charged again, where do I begin?"
+    Decision: fixed order — what you got, what comes next (next charge
+    date + cancel path), first step as single CTA; never home dump +
+    1s Success chip. Why: the flow is judged by its ending, and
+    subscription anxiety peaks exactly there — next-charge/cancel is
+    trust, not fine print. Verify: test purchase; success screen must
+    answer got/next/first-step without scrolling or tapping away. [W+L]
+
+20. **The summary is an index, not a duplicate (failed submit).**
+    Requirement: long form fails validation, errors off-screen, user
+    may be on a screen reader. Thought: "what did I miss, where is
+    it, is that the only one?" Decision: error summary + inline
+    errors from the same string (identical wording), heading with
+    count, focus to heading XOR live-region (never both), row tap
+    scrolls label+error+field above the keyboard (half-viewport
+    rule) then focuses first erroneous sub-field/first option.
+    Single on-screen error skips the summary and focuses the field.
+    Why: duplication makes the summary a reliable index; a toast or
+    one red field answers none of the three questions. [O][V]
