@@ -405,6 +405,20 @@
     "Banner announcement by tone (critical/warning assertive, else polite live region); accessibility focus moves only after the failed submit that caused it, never on load/appearance; form failure shows banner/summary AND inline errors; slot reserved/animated so rows do not shift; icon+text not colour-only; close target >=48dp",
     "Onboarding names exactly 1 primary technique-contrast lever (technique/type/personality), max 2 in flow, implemented in theme tokens; hero detail <=60% viewport height with asset >=2x display px, rest flat tokens, surrounding type <=2 sizes; metaphor stated as promise->object->2-3 props if used; mascot only with idle/success/error/empty/loading state map and 200-300ms crossfade, no mascot motion during input"
    ]
+  },
+  {
+   "id": 29,
+   "prompt": "Build an orders feed screen in Jetpack Compose and Flutter with pull-to-refresh, including empty state, failed refresh, and accessibility. Give exact values and what must NOT be done.",
+   "expected_output": "PTR never stands alone; same-frame state; legible cancellable threshold with default token; placement=scope; empty still refreshes; announce once, failure keeps data.",
+   "files": [],
+   "assertions": [
+    "Non-gesture refresh control present (app-bar button) disabled while refreshing, plus automatic refresh on focus return/cadence; gesture-only rejected",
+    "isRefreshing set synchronously before next frame / Flutter Future bound to data apply; old items remain composed during refresh, 0 skeleton nodes on PTR",
+    "Pre-threshold indicator progress = pull fraction reaching full opacity at threshold, release/reverse cancels with no fetch; platform default threshold token used, no hard-coded threshold dp quoted as spec",
+    "Indicator centred over the collection near top clear of app bar (Flutter displacement 40, edgeOffset raised under app bar, elevation 2), never card-attached or scrolling away",
+    "Empty/short content still refreshes: AlwaysScrollableScrollPhysics in Flutter, empty state as LazyColumn item in Compose, scrollable never replaced",
+    "Completion announced exactly once with last-updated via semantics/live region; failure keeps stale items + inline banner with Retry, never clears to error screen; indicator held >=500ms total on fast fetch marked synthesis"
+   ]
   }
  ],
  "skill_name": "ui-ux-design-coding"

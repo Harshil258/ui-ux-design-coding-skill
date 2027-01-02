@@ -396,3 +396,13 @@ target — that is how past experience sharpens the next UI.
     Single on-screen error skips the summary and focuses the field.
     Why: duplication makes the summary a reliable index; a toast or
     one red field answers none of the three questions. [O][V]
+
+21. **Refresh must prove itself (feed/list).** Requirement: data ages,
+    user wants freshness without losing place. Thought: "is this
+    current, did my pull work, did anything change?" Decision: PTR is a
+    manual override on automatic freshness, with a visible non-gesture
+    trigger; old content stays, indicator progress = pull fraction,
+    result announced once with last-updated, failure keeps stale data
+    + Retry. Why: a spinner answers only "did it work"; freshness and
+    change need their own signals, and gesture-only excludes users.
+    [V]

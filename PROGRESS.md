@@ -1,6 +1,6 @@
 # UI/UX Design Coding skill — current state
 
-State as of 2027-01-01. This file is the current picture, not a log: how each
+State as of 2027-01-02. This file is the current picture, not a log: how each
 piece was added, day by day, is in `PROGRESS-history.md`.
 
 ## What this is
@@ -13,15 +13,15 @@ It lives here and in the private GitHub repo
 `Harshil258/ui-ux-design-coding-skill`; every change is pushed there and the
 repo is kept up to date daily.
 
-## Current contents (counted 2027-01-01)
+## Current contents (counted 2027-01-02)
 
-- `SKILL.md` — 487 lines, the entry point: tokens, precise definitions, motion
+- `SKILL.md` — 507 lines, the entry point: tokens, precise definitions, motion
   spec schema, mobile flows, platform specs, forms/accessibility contract,
   scored rubric, verification loop. It wins on conflict over older reference
   digests.
 - `skill.yaml` — triggering description (what + when + boundary), `README.md` —
   layout and house rules.
-- `references/` — 62 files: component code recipes (5 stacks), verified
+- `references/` — 66 files: component code recipes (5 stacks), verified
   Apple HIG + Material 3 specs, designer thought process, complete-account
   studies, daily learning files 2026-12-22 to
   2027-01-01, and the 2027-01-01 additions below.
@@ -30,7 +30,7 @@ repo is kept up to date daily.
   (off-grid spacing, radius ten-step set {0,4,8,12,16,20,28,32,48,999},
   linear easing, sub-44px interactive heights), `build_package.py`
   (deterministic single-file + zip).
-- `evals/` — 28 cases / 182 assertions, 26 trigger queries. The only scored
+- `evals/` — 29 cases / 188 assertions, 26 trigger queries. The only scored
   run is a simulated with-skill 19/21 vs baseline 12/21 (2026-12-21, cases
   4/6/7); its two failures produced the forms accessibility contract.
 - Packages in `~/workspace/goals/top-notch-mobile-app-ui-ux-coding-skill-5-hour-deep-learn/files/`:
@@ -50,7 +50,7 @@ repo is kept up to date daily.
   links or social metadata. Deep on background vs text/elements and settling.
 - Designer means understanding the app's requirement and what the user thinks,
   then designing accordingly. `references/designer-thought-process.md` carries
-  that process with 20 proven examples.
+  that process with 21 proven examples.
 - Evidence honesty: rules are marked primary / synthesis / verified-official /
   watched+listened, unverified numbers are flagged do-not-quote, and caption
   claims that frames contradict are killed, frames trusted. Curated/repost
@@ -99,7 +99,20 @@ notification auto-dismiss seconds, iOS grouping threshold, Compose Style API
 benchmarks. Paywall/permission/biometric/card rules are partly synthesis —
 no direct paywall-teaching account was found.
 
-## Latest additions (2027-01-01)
+## Latest additions (2027-01-02)
+
+- Daily loop (`references/daily-2027-01-02-pull-to-refresh-account-closed.md`):
+  author account finished 14/16 downloaded, 252 frames, 11 voiceovers +
+  3 music-only, 2 unavailable — closed 61/64 watched, corroboration only,
+  no new IG rule (600ms auto-advance presentation pacing and glass-mask
+  headline rejected; Inter Tight correction). GitHub/docs: no new stable
+  releases since 2027-01-01; pull-to-refresh contract added (never stands
+  alone, same-frame state, legible cancellable threshold, placement=scope,
+  empty still refreshes, announce once/failure keeps data). Eval 29/188.
+  Drift push landed first today: `c4b18c7` (anti-AI-made, daily Jan 1,
+  premium microinteractions, production-ready prompts, app-engineering).
+
+## Previous additions (2027-01-01)
 
 - Daily loop (`references/daily-2027-01-01-technique-contrast-banner-datepicker.md`):
   new author account 47/48 reels downloaded, ~800 frames read, 17 voiceovers
@@ -129,17 +142,10 @@ no direct paywall-teaching account was found.
   trigger-rate runs — protocol in `references/hour5-eval-sharpening.md`, needs
   clean contexts; no scores exist for it and none may be claimed.
 - @appbrainy reels 0/200 (above).
-- GitHub sync: remote head verified `4eb945b` (2027-01-01). It does NOT
-  contain the anti-AI-made reference, its SKILL.md index line, the
-  `PROGRESS.md` curation, or `PROGRESS-history.md` (all verified absent/
-  different remotely on 2027-01-01), nor today's daily reference, SKILL.md
-  section, or eval 28. Two push attempts on 2027-01-01 (4-file drift batch,
-  then smaller 2-file batch) were both interrupted by service restarts;
-  head re-verified `4eb945b` after each, nothing landed, sync record not
-  appended. Stopped after the second interruption per rule — next run
-  pushes first from the preserved manifest in goal `hidden_files/`
-  (`uiux-paths-2027-01-01-pending.txt/.bin`). Never claim local/GitHub in
-  sync until that push is verified.
+- GitHub sync: drift push verified `c4b18c7` on 2027-01-02 (10 files:
+  anti-AI-made, daily Jan 1, premium microinteractions, production-ready
+  prompts, app-engineering, SKILL/PROGRESS/history, evals). Today's daily
+  batch pushes after this update; never claim sync until its SHA verifies.
 
 ## Detail Files
 
@@ -148,7 +154,7 @@ no direct paywall-teaching account was found.
   learned, push attempts. Open it to trace how a rule or reference was added;
   this file wins where the log is superseded.
 - `references/designer-thought-process.md` — the requirement-first design
-  process and 20 proven examples. Open before designing or reviewing a screen.
+  process and 21 proven examples. Open before designing or reviewing a screen.
 - `references/designer-mindset-requirements-user-thought.md` — watch+listen
   coverage and the 12 evidence-counted patterns, caption errors killed.
 - `references/hour2-platform-specs-ios-android.md` — verified HIG/Material 3
@@ -173,5 +179,6 @@ no direct paywall-teaching account was found.
 - `references/hour5-eval-sharpening.md` — eval protocol for the owed
   fresh-context run.
 
-- 2027-01-02: user-shared reel + its Part 2 watched+listened (2 reels, 36 frames, 2 voiceovers). Added references/premium-microinteractions-named-numbered.md (20 patterns judged adopt/guardrail/reject for Compose/Flutter, hold-to-confirm corrected off payments, sensor/glass gimmicks rejected) + SKILL.md section. GitHub push pending with existing drift.
-- 2027-01-02: user-shared prompts site deep-read all 24 pages (premium 2, three-jobs, production-ready 1-9, concepts 12). Added references/production-ready-premium-agent-prompts.md + references/app-engineering-concepts-12.md, paraphrased+corrected Flutter/zero-budget judged, SKILL.md index. GitHub push pending with existing drift.
+- 2027-01-02: user-shared reel + its Part 2 watched+listened (2 reels, 36 frames, 2 voiceovers). Added references/premium-microinteractions-named-numbered.md (20 patterns judged adopt/guardrail/reject for Compose/Flutter, hold-to-confirm corrected off payments, sensor/glass gimmicks rejected) + SKILL.md section. Pushed in drift batch c4b18c7 on 2027-01-02.
+- 2027-01-02: user-shared prompts site deep-read all 24 pages (premium 2, three-jobs, production-ready 1-9, concepts 12). Added references/production-ready-premium-agent-prompts.md + references/app-engineering-concepts-12.md, paraphrased+corrected Flutter/zero-budget judged, SKILL.md index. Pushed in drift batch c4b18c7 on 2027-01-02.
+- 2027-01-02 daily loop: account closed 61/64 (14/16, 252 frames, 11 voiceovers), no new IG rule; pull-to-refresh contract from official docs, eval 29/188, contrast 14/14.
